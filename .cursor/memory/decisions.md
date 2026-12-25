@@ -12,7 +12,8 @@
 
 - Do not change legal wording while normalizing whitespace.
 - Keep source typos such as `formar`, `heen`, `Beneficient`, and `sub-caluse`.
-- Footnotes become `[fn:N]` in parsed and chunked text. Footnote bodies stay in the footnotes map.
+- Footnotes become `[fn:N]` in parsed and chunked text. Chunks also keep the matching footnote note text as metadata. Stored legal `text` stays unchanged.
+- If a footnote marker sits on the parent article but not on the clause child, the child inherits that footnote id so retrieval can still find the note.
 - English cleaning strips ZW chars so the official title stays `The Constitution of the People’s Republic of Bangladesh`.
 - Bengali cleaning still turns ZW chars into spaces. Parsed Bengali text matches the cleaned HTML. Raw Bengali HTML matches after that same ZW-to-space step. Two ZWNJ characters remain in the cleaned footnote 1 title and are kept in the parsed footnotes map.
 
@@ -48,7 +49,7 @@
 - Embed child chunks only. Parents are retrieved by expansion.
 - Embed English and Bengali children in one matrix.
 - Passage text may add constitution name, citation, and title. Stored chunk `text` stays the legal wording.
-- Strip `[fn:N]` only when building embed text.
+- Strip `[fn:N]` only when building embed text. Append footnote note text to embed text, keyword search, rerank documents, and answer excerpts.
 
 ## Database
 

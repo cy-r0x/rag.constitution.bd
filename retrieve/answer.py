@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from retrieve.common import OMITTED_QUERY_RE, has_bengali
+from retrieve.common import OMITTED_QUERY_RE, footnote_text, has_bengali
 from retrieve.ollama import ollama_chat
 
 
@@ -23,14 +23,28 @@ def clean_omitted_text(text: str) -> str:
 
 
 def omitted_excerpt(hit: dict[str, Any]) -> str:
-    parts = [clean_omitted_text(hit.get("parent_text") or hit.get("text") or "")]
+    parts = [
+        clean_omitted_text(hit.get("parent_text") or hit.get("text") or ""),
+        footnote_text(hit.get("footnotes")),
+        footnote_text(hit.get("parent_footnotes")),
+    ]
     if hit.get("is_omitted") and not hit.get("article_no"):
         chapter = (hit.get("chapter_name") or "").split("[", 1)[0].strip()
         part = (hit.get("part_name") or "").split("[", 1)[0].strip() or (hit.get("part_name") or "")
         parts = [chapter, part, *parts]
     text = " ".join(part for part in parts if part)
+    notes = " ".join(
+        part
+        for part in (
+            footnote_text(hit.get("footnotes")),
+            footnote_text(hit.get("parent_footnotes")),
+        )
+        if part
+    )
+    if notes:
+        return notes
     note = re.search(
-        r"(omitted by .+|[^.]{0,80}ধারাবলে বিলুপ্ত)",
+        r"(omitted by .+|[^।]{0,120}বিলুপ্ত)",
         text,
         re.IGNORECASE,
     )
@@ -173,15 +187,20 @@ def grounded_messages(query: str, hits: list[dict[str, Any]]) -> list[dict[str, 
             excerpt = " ".join(part for part in excerpt_parts if part)
         else:
             excerpt = hit["text"]
+        notes = footnote_text(hit.get("footnotes"))
+        if notes:
+            excerpt = f"{excerpt}\nFootnotes: {notes}"
         omitted_label = " | omitted" if hit.get("is_omitted") else ""
         context_parts.append(
             f"[{index}] {hit['citation']} | {hit['chunk_id']}{omitted_label}\n{excerpt}"
         )
         if hit["parent_id"] not in seen_parents:
             seen_parents.add(hit["parent_id"])
-            context_parts.append(
-                f"[parent {hit['parent_citation']}] {hit['parent_title']}\n{hit['parent_text']}"
-            )
+            parent_notes = footnote_text(hit.get("parent_footnotes"))
+            parent_block = f"[parent {hit['parent_citation']}] {hit['parent_title']}\n{hit['parent_text']}"
+            if parent_notes:
+                parent_block += f"\nFootnotes: {parent_notes}"
+            context_parts.append(parent_block)
     return [
         {
             "role": "system",
@@ -198,6 +217,7 @@ def grounded_messages(query: str, hits: list[dict[str, Any]]) -> list[dict[str, 
                 "Do not add rights, exceptions, or facts that are not in the excerpts.\n"
                 "If the excerpts do not contain the answer, say you cannot find it.\n"
                 "If an excerpt is marked omitted, say that the provision was omitted and use the omission note in the excerpt.\n"
+                "Footnote notes are part of the source. Use them when they name an amendment or explain a change.\n"
                 "If the excerpt names a chapter or part, use that name. Do not say the Constitution is silent when the excerpt records an omission.\n"
                 "Do not describe a neighboring live article as if it were the omitted provision.\n"
                 "If the question is in Bengali, answer in Bengali. If the question is in English, answer in English.\n\n"

@@ -15,6 +15,7 @@ from retrieve.common import (
     RRF_K,
     STOPWORDS,
     TOKEN_RE,
+    footnote_text,
     has_bengali,
     normalize_bn,
     unique_keep_order,
@@ -38,7 +39,9 @@ HIT_SQL = """
           parent.text,
           child.is_omitted,
           child.chapter_name,
-          child.part_name
+          child.part_name,
+          child.footnotes,
+          parent.footnotes
 """
 SEARCH_VECTOR_SQL = """
             UPDATE chunks AS child
@@ -54,7 +57,9 @@ SEARCH_VECTOR_SQL = """
                     child.text,
                     child.chapter_name,
                     child.part_name,
-                    CASE WHEN child.is_omitted THEN parent.text ELSE NULL END
+                    (SELECT string_agg(value, ' ') FROM jsonb_each_text(child.footnotes)),
+                    CASE WHEN child.is_omitted THEN parent.text ELSE NULL END,
+                    CASE WHEN child.is_omitted THEN (SELECT string_agg(value, ' ') FROM jsonb_each_text(parent.footnotes)) ELSE NULL END
                   ),
                   'CARE TAKER',
                   'CARE TAKER caretaker'
@@ -70,7 +75,9 @@ SEARCH_VECTOR_SQL = """
                   child.text,
                   child.chapter_name,
                   child.part_name,
-                  CASE WHEN child.is_omitted THEN parent.text ELSE NULL END
+                  (SELECT string_agg(value, ' ') FROM jsonb_each_text(child.footnotes)),
+                  CASE WHEN child.is_omitted THEN parent.text ELSE NULL END,
+                  CASE WHEN child.is_omitted THEN (SELECT string_agg(value, ' ') FROM jsonb_each_text(parent.footnotes)) ELSE NULL END
                 )
               )
             END
@@ -106,12 +113,15 @@ def hit_from_row(row: tuple[Any, ...]) -> dict[str, Any]:
         "is_omitted": bool(row[13]),
         "chapter_name": row[14],
         "part_name": row[15],
-        "score": float(row[16]),
+        "footnotes": row[16] or {},
+        "parent_footnotes": row[17] or {},
+        "score": float(row[18]),
     }
 
 
 def ensure_search_index(conn: psycopg.Connection) -> None:
     with conn.cursor() as cur:
+        cur.execute("ALTER TABLE chunks ADD COLUMN IF NOT EXISTS footnotes JSONB NOT NULL DEFAULT '{}'::jsonb")
         cur.execute("ALTER TABLE chunks ADD COLUMN IF NOT EXISTS search_vector tsvector")
         cur.execute(SEARCH_VECTOR_SQL)
         cur.execute(
@@ -311,7 +321,13 @@ def omitted_hit_relevant(query: str, hit: dict[str, Any]) -> bool:
     ):
         fields.append("parent_text")
     haystack = normalize_bn(
-        " ".join(str(hit.get(field) or "") for field in fields)
+        " ".join(
+            [
+                *[str(hit.get(field) or "") for field in fields],
+                footnote_text(hit.get("footnotes")),
+                footnote_text(hit.get("parent_footnotes")),
+            ]
+        )
     )
     query = normalize_bn(query)
     compact_query = re.sub(r"\s+", "", query.casefold())

@@ -45,10 +45,7 @@ def chat():
             hits = []
             if understood["needs_retrieval"]:
                 yield sse("status", "Searching the Constitution...")
-                _, hits = retrieve(
-                    str(understood["search_query"]),
-                    int(require_env("RETRIEVE_TOP_K")),
-                )
+                _, hits = retrieve(query, int(require_env("RETRIEVE_TOP_K")))
             yield sse("status", "Writing the answer...")
             answer = ""
             for token in ollama_chat_stream(

@@ -88,7 +88,7 @@ Parent-child RAG:
 - parent = preamble or article, with full context text
 - child = clause, definition, article-level subclause, proviso, intro, continuation, preamble paragraph, or a single body unit
 
-Every chunk carries `chunk_id`, `parent_id`, `role`, `kind`, part/chapter/article metadata, `citation`, `text`, `footnote_ids`, and `is_omitted`. Parents also list `child_ids`.
+Every chunk carries `chunk_id`, `parent_id`, `role`, `kind`, part/chapter/article metadata, `citation`, `text`, `footnote_ids`, `footnotes`, and `is_omitted`. Parents also list `child_ids`. Footnote note text stays metadata. It is not merged into legal `text`.
 
 Current English chunk stats: 171 parents, 472 children, 643 chunks, 277 clause children, 49 definition children, 48 article-level subclause children.
 
@@ -100,7 +100,7 @@ Only child chunks are embedded. Parents stay as expansion context.
 
 - Model: `intfloat/multilingual-e5-small`, local FastEmbed ONNX, 384 dimensions
 - 946 child vectors: 472 English, 474 Bengali
-- Passage text prefixes the constitution name, citation, title, and legal text
+- Passage text prefixes the constitution name, citation, title, legal text, and footnote notes
 - `[fn:N]` markers are stripped only from embed text
 - Query text uses the `QUERY_PREFIX` from `.env`; passages use `PASSAGE_PREFIX`
 

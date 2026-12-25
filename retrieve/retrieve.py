@@ -151,6 +151,9 @@ def print_hits(queries: list[str], hits: list[dict[str, Any]]) -> None:
     for index, hit in enumerate(hits, start=1):
         print(f"{index}. {hit['chunk_id']}  {hit['citation']}  score={hit['score']:.4f}")
         print(f"   child: {hit['text']}")
+        notes = hit.get("footnotes") or {}
+        if notes:
+            print(f"   footnotes: {' '.join(notes[fid] for fid in notes)}")
         print(f"   parent: {hit['parent_id']} | {hit['parent_citation']} | {hit['parent_title']}")
         print()
 
@@ -167,7 +170,6 @@ def main() -> None:
     args = parser.parse_args()
 
     intent = "constitution"
-    search_query = args.query
     if args.answer:
         understood = understand_query(args.query)
         intent = str(understood["intent"])
@@ -184,10 +186,8 @@ def main() -> None:
                 return
             print(answer)
             return
-        search_query = str(understood["search_query"])
-
     queries, hits = retrieve(
-        search_query,
+        args.query,
         args.top_k,
         paraphrase=not args.no_paraphrase,
         decompose=not args.no_decompose,

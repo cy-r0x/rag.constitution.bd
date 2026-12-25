@@ -361,10 +361,56 @@ def chunk_article(doc: dict[str, Any], article: dict[str, Any]) -> list[dict[str
     return [parent, *children]
 
 
+CLAUSE_MARK_RE = re.compile(r"\[fn:(\d+)\]\s*\[?\s*\(([^)]+)\)")
+
+
+def inherit_parent_footnotes(chunks: list[dict[str, Any]]) -> None:
+    by_id = {chunk["chunk_id"]: chunk for chunk in chunks}
+    for parent in chunks:
+        if parent["role"] != "parent":
+            continue
+        children = [by_id[child_id] for child_id in parent.get("child_ids") or [] if child_id in by_id]
+        owned = {fid for child in children for fid in child.get("footnote_ids") or []}
+        parent_text = parent.get("text") or ""
+        for fid in parent.get("footnote_ids") or []:
+            if fid in owned:
+                continue
+            targets: list[dict[str, Any]] = []
+            for match in CLAUSE_MARK_RE.finditer(parent_text):
+                if match.group(1) != fid:
+                    continue
+                label = match.group(2)
+                targets = [
+                    child
+                    for child in children
+                    if str(child.get("clause_no") or "") == label
+                    or str(child.get("subclause") or "") == label
+                ]
+                break
+            if not targets:
+                targets = children
+            for child in targets:
+                ids = list(child.get("footnote_ids") or [])
+                if fid not in ids:
+                    ids.append(fid)
+                    child["footnote_ids"] = ids
+
+
+def attach_footnotes(chunks: list[dict[str, Any]], notes: dict[str, str]) -> None:
+    for chunk in chunks:
+        chunk["footnotes"] = {
+            fid: notes[fid]
+            for fid in chunk.get("footnote_ids") or []
+            if fid in notes
+        }
+
+
 def chunk_bengali(doc: dict[str, Any]) -> dict[str, Any]:
     chunks = chunk_preamble(doc)
     for article in doc["articles"]:
         chunks.extend(chunk_article(doc, article))
+    inherit_parent_footnotes(chunks)
+    attach_footnotes(chunks, doc.get("footnotes") or {})
 
     parents = [chunk for chunk in chunks if chunk["role"] == "parent"]
     children = [chunk for chunk in chunks if chunk["role"] == "child"]
@@ -412,6 +458,25 @@ def validate(parsed: dict[str, Any], chunked: dict[str, Any]) -> list[str]:
         if not parent.get("child_ids"):
             errors.append(f"parent {parent['chunk_id']} has no children")
 
+    notes = parsed.get("footnotes") or {}
+    for chunk in chunks:
+        missing = [fid for fid in chunk.get("footnote_ids") or [] if fid not in notes]
+        if missing:
+            errors.append(f"{chunk['chunk_id']} missing footnote notes {missing}")
+        if chunk.get("footnotes") != {
+            fid: notes[fid] for fid in chunk.get("footnote_ids") or [] if fid in notes
+        }:
+            errors.append(f"{chunk['chunk_id']} footnote notes do not match ids")
+    for parent in parents:
+        child_ids = {
+            fid
+            for child_id in parent.get("child_ids") or []
+            for fid in (by_id.get(child_id) or {}).get("footnote_ids") or []
+        }
+        lost = [fid for fid in parent.get("footnote_ids") or [] if fid not in child_ids]
+        if lost:
+            errors.append(f"{parent['chunk_id']} footnote ids missing from children {lost}")
+
     for child in children:
         if child["parent_id"] not in by_id:
             errors.append(f"child {child['chunk_id']} missing parent")
@@ -451,6 +516,9 @@ def validate(parsed: dict[str, Any], chunked: dict[str, Any]) -> list[str]:
         if chunk_id not in by_id:
             errors.append(f"missing expected chunk {chunk_id}")
 
+    art_58a = by_id.get("bn:art-৫৮ক:body")
+    if art_58a and "পঞ্চদশ সংশোধন" not in (art_58a.get("footnotes") or {}).get("31", ""):
+        errors.append("Article ৫৮ক child lost its omission footnote")
     art_7a = by_id.get("bn:art-৭ক:cl-১")
     if art_7a and "রাষ্ট্রদ্রোহিতা" not in art_7a["text"]:
         errors.append("Article ৭ক clause (১) child lost its continuation")

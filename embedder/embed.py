@@ -7,15 +7,21 @@ import argparse
 import json
 import os
 import re
+import sys
 from pathlib import Path
 from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from retrieve.common import footnote_text
 
 import numpy as np
 from dotenv import load_dotenv
 from fastembed import TextEmbedding
 from fastembed.common.model_description import ModelSource, PoolingType
 
-ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(ROOT / ".env")
 DEFAULT_EN = ROOT / "data" / "chunks" / "en.json"
 DEFAULT_BN = ROOT / "data" / "chunks" / "bn.json"
@@ -65,6 +71,7 @@ def passage_text(chunk: dict[str, Any]) -> str:
     if chunk.get("term"):
         parts.append(str(chunk["term"]))
     parts.append(clean_embed_text(chunk.get("text") or ""))
+    parts.append(footnote_text(chunk.get("footnotes")))
     body = " ".join(part for part in parts if part)
     return f"{PASSAGE_PREFIX}{body}"
 

@@ -66,6 +66,7 @@ def chunk_row(chunk: dict[str, Any], embed_text: str | None, embedding: np.ndarr
         chunk.get("term"),
         chunk.get("text") or "",
         Jsonb(chunk.get("footnote_ids") or []),
+        Jsonb(chunk.get("footnotes") or {}),
         bool(chunk.get("is_omitted")),
         Jsonb(chunk["child_ids"]) if chunk.get("child_ids") is not None else None,
         embed_text,
@@ -77,13 +78,13 @@ INSERT_SQL = """
 INSERT INTO chunks (
   chunk_id, parent_id, role, kind, language, doc_id, source_url,
   part_no, part_name, chapter_no, chapter_name, article_no, article_title,
-  citation, clause_no, subclause, term, text, footnote_ids, is_omitted,
+  citation, clause_no, subclause, term, text, footnote_ids, footnotes, is_omitted,
   child_ids, embed_text, embedding
 ) VALUES (
   %s, %s, %s, %s, %s, %s, %s,
   %s, %s, %s, %s, %s, %s,
   %s, %s, %s, %s, %s, %s, %s,
-  %s, %s, %s
+  %s, %s, %s, %s
 )
 """
 
@@ -128,7 +129,9 @@ def seed(conn: psycopg.Connection) -> dict[str, int]:
                     child.text,
                     child.chapter_name,
                     child.part_name,
-                    CASE WHEN child.is_omitted THEN parent.text ELSE NULL END
+                    (SELECT string_agg(value, ' ') FROM jsonb_each_text(child.footnotes)),
+                    CASE WHEN child.is_omitted THEN parent.text ELSE NULL END,
+                    CASE WHEN child.is_omitted THEN (SELECT string_agg(value, ' ') FROM jsonb_each_text(parent.footnotes)) ELSE NULL END
                   ),
                   'CARE TAKER',
                   'CARE TAKER caretaker'
@@ -144,7 +147,9 @@ def seed(conn: psycopg.Connection) -> dict[str, int]:
                   child.text,
                   child.chapter_name,
                   child.part_name,
-                  CASE WHEN child.is_omitted THEN parent.text ELSE NULL END
+                  (SELECT string_agg(value, ' ') FROM jsonb_each_text(child.footnotes)),
+                  CASE WHEN child.is_omitted THEN parent.text ELSE NULL END,
+                  CASE WHEN child.is_omitted THEN (SELECT string_agg(value, ' ') FROM jsonb_each_text(parent.footnotes)) ELSE NULL END
                 )
               )
             END

@@ -6,7 +6,7 @@ from typing import Any
 
 from fastembed.rerank.cross_encoder import TextCrossEncoder
 
-from retrieve.common import MIN_RERANK_SCORE, require_env
+from retrieve.common import MIN_RERANK_SCORE, footnote_text, require_env
 
 _RERANKER: TextCrossEncoder | None = None
 
@@ -23,6 +23,7 @@ def rerank_document(hit: dict[str, Any]) -> str:
         hit.get("citation") or "",
         hit.get("article_title") or "",
         hit.get("text") or "",
+        footnote_text(hit.get("footnotes")),
     ]
     if hit.get("is_omitted"):
         parts.extend(
@@ -30,6 +31,7 @@ def rerank_document(hit: dict[str, Any]) -> str:
                 hit.get("chapter_name") or "",
                 hit.get("part_name") or "",
                 hit.get("parent_text") or "",
+                footnote_text(hit.get("parent_footnotes")),
             ]
         )
     return " ".join(part for part in parts if part)

@@ -82,3 +82,11 @@ def normalize_bn(text: str) -> str:
 
 def query_language(query: str) -> str:
     return "bn" if has_bengali(query) else "en"
+
+
+def footnote_text(notes: dict[str, str] | None) -> str:
+    if not notes:
+        return ""
+    def sort_key(fid: str) -> tuple[int, int | str]:
+        return (0, int(fid)) if str(fid).isdigit() else (1, str(fid))
+    return " ".join(str(notes[fid]) for fid in sorted(notes, key=sort_key) if notes[fid])

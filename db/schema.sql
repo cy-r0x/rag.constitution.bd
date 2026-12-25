@@ -20,6 +20,7 @@ CREATE TABLE IF NOT EXISTS chunks (
   term TEXT,
   text TEXT NOT NULL,
   footnote_ids JSONB NOT NULL DEFAULT '[]'::jsonb,
+  footnotes JSONB NOT NULL DEFAULT '{}'::jsonb,
   is_omitted BOOLEAN NOT NULL DEFAULT FALSE,
   child_ids JSONB,
   embed_text TEXT,
@@ -27,6 +28,7 @@ CREATE TABLE IF NOT EXISTS chunks (
   search_vector tsvector
 );
 
+ALTER TABLE chunks ADD COLUMN IF NOT EXISTS footnotes JSONB NOT NULL DEFAULT '{}'::jsonb;
 ALTER TABLE chunks ADD COLUMN IF NOT EXISTS search_vector tsvector;
 
 CREATE INDEX IF NOT EXISTS chunks_parent_id_idx ON chunks (parent_id);
