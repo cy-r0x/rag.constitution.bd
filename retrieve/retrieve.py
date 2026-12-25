@@ -41,6 +41,7 @@ STOPWORDS = {
     "দিয়েছে", "দিয়েছে", "they", "them", "their", "no", "তার", "তারা",
 }
 MIN_CHILD_CHARS = 24
+MIN_RERANK_SCORE = -8.0
 META_SENTENCE_RE = re.compile(
     r"handle this case|violated the constitution|using the constitution|"
     r"এই মামলা|সংবিধান লঙ্ঘন",
@@ -271,12 +272,16 @@ def rerank_hits(
     if not hits:
         return []
     scores = list(load_reranker().rerank(query, [rerank_document(hit) for hit in hits]))
-    ranked = sorted(zip(scores, hits), key=lambda item: item[0], reverse=True)[:top_k]
+    ranked = sorted(zip(scores, hits), key=lambda item: item[0], reverse=True)
     results = []
     for score, hit in ranked:
+        if float(score) < MIN_RERANK_SCORE:
+            continue
         item = dict(hit)
         item["score"] = float(score)
         results.append(item)
+        if len(results) >= top_k:
+            break
     return results
 
 
@@ -477,9 +482,7 @@ def merge_issue_hits(
                 continue
             seen_chunks.add(hit["chunk_id"])
             seen_articles.add(article)
-            item = dict(hit)
-            item["score"] = 1.0 / (rank + 1)
-            merged.append(item)
+            merged.append(dict(hit))
             if len(merged) >= top_k:
                 return merged
     return merged
@@ -510,6 +513,8 @@ def retrieve(
                 rerank_hits(query_text, hits, candidate_k)
                 for query_text, hits in zip(queries, issue_lists)
             ]
+            if not any(issue_lists):
+                return queries, []
         return queries, merge_issue_hits(issue_lists, result_k)
 
     queries = [query]
@@ -533,6 +538,64 @@ def retrieve(
 
 
 def answer_with_ollama(query: str, hits: list[dict[str, Any]]) -> str:
+    if not hits:
+        if has_bengali(query):
+            return ollama_chat(
+                [
+                    {
+                        "role": "system",
+                        "content": (
+                            "You answer only questions about the Constitution of Bangladesh.\n"
+                            "No relevant excerpts from that Constitution were retrieved.\n"
+                            "Refuse the question. Do not answer it.\n"
+                            "Write one short refusal in Bengali."
+                        ),
+                    },
+                    {
+                        "role": "user",
+                        "content": (
+                            "User question:\nঢাকায় আজ বৃষ্টি হবে?\n\n"
+                            "This question is outside the Constitution of Bangladesh. "
+                            "Write only a refusal in Bengali. Do not answer the question."
+                        ),
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "আমি শুধু বাংলাদেশের সংবিধান সম্পর্কে উত্তর দিতে পারি। এই প্রশ্নের উত্তর দিতে পারছি না।",
+                    },
+                    {
+                        "role": "user",
+                        "content": (
+                            f"User question:\n{query}\n\n"
+                            "This question is outside the Constitution of Bangladesh. "
+                            "Write only a refusal in Bengali. Do not answer the question."
+                        ),
+                    },
+                ]
+            )
+        return ollama_chat(
+            [
+                {
+                    "role": "system",
+                    "content": (
+                        "You answer only questions about the Constitution of Bangladesh.\n"
+                        "No relevant excerpts from that Constitution were retrieved.\n"
+                        "Refuse the question. Do not answer it.\n"
+                        "Do not give recipes, code, weather, sports results, or any other outside information.\n"
+                        "Do not invent articles, clauses, or citations.\n"
+                        "Write one short refusal in the same language as the question."
+                    ),
+                },
+                {
+                    "role": "user",
+                    "content": (
+                        f"User question:\n{query}\n\n"
+                        "This question is outside the Constitution of Bangladesh. "
+                        "Write only a refusal. Do not answer the question."
+                    ),
+                },
+            ]
+        )
     context_parts = []
     seen_parents: set[str] = set()
     for index, hit in enumerate(hits[:3], start=1):
@@ -621,20 +684,23 @@ def main() -> None:
         decompose=not args.no_decompose,
         rerank=not args.no_rerank,
     )
-    if not hits:
-        raise SystemExit("no retrieval hits")
     if args.json:
-        print(json.dumps({"queries": queries, "hits": hits}, ensure_ascii=False, indent=2))
-    else:
-        print_hits(queries, hits)
-    if args.answer:
+        payload: dict[str, Any] = {"queries": queries, "hits": hits}
+        if not hits or args.answer:
+            payload["answer"] = answer_with_ollama(args.query, hits)
+        print(json.dumps(payload, ensure_ascii=False, indent=2))
+        return
+    print_hits(queries, hits)
+    if not hits or args.answer:
         answer = answer_with_ollama(args.query, hits)
-        if has_bengali(args.query) and not has_bengali(answer):
+        if hits and has_bengali(args.query) and not has_bengali(answer):
             answer = answer_with_ollama(
                 args.query + "\nAnswer in Bengali.",
                 hits,
             )
-        print(ensure_source(answer, hits, args.query))
+        if hits:
+            answer = ensure_source(answer, hits, args.query)
+        print(answer)
 
 
 if __name__ == "__main__":

@@ -99,7 +99,7 @@ The article number lives in `.txt-details`, not `.txt-head`. Part and chapter he
 
 ## Answer flow
 
-`--answer` sends the top retrieved child and parent excerpts to the Ollama instruct model named in `OLLAMA_MODEL`. The reply must name the article, state the rule and its limits, apply it to the question, and end with a source citation.
+`--answer` sends the top retrieved child and parent excerpts to the Ollama instruct model named in `OLLAMA_MODEL`. The reply must name the article, state the rule and its limits, apply it to the question, and end with a source citation. If reranking finds no relevant excerpt, the instruct model is told the question is outside the Constitution and writes a refusal. The CLI does not print a hardcoded refusal string.
 
 ## Verification habit
 

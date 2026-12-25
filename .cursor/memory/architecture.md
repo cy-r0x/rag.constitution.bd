@@ -113,6 +113,7 @@ Neon Postgres stores the corpus. `DATABASE_URL` lives in `.env`.
 - Each search string uses hybrid retrieval: dense pgvector search plus Postgres keyword search, fused with weighted Reciprocal Rank Fusion.
 - Case hits are merged issue by issue so more than one article can appear.
 - After hybrid search, `BAAI/bge-reranker-v2-m3-int8` rescores the candidate children. Simple questions are reranked against the original query. Case issues are reranked against that issue.
+- Hits below the rerank cutoff are dropped. If nothing remains, the instruct model refuses the question.
 - Search stays in the query language. Omitted children and very short fragments are skipped.
 - Answer generation uses local Ollama model `qwen2.5:1.5b-instruct` and must cite the article.
 - `OLLAMA_MODEL` must be an instruct model.
