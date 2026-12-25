@@ -1,6 +1,6 @@
 # Flow
 
-## Current English flow
+## Current parse and chunk flow
 
 1. Keep the official print HTML in `sources/html/`.
 2. Clean it:
@@ -24,6 +24,22 @@ Reads `sources/html/cleaned/act-print-367.en.html`. Writes `data/parsed/en.json`
 ```
 
 Reads `data/parsed/en.json`. Writes `data/chunks/en.json`. Exits non-zero if validation fails.
+
+5. Parse Bengali:
+
+```bash
+.venv/bin/python parser/bn.py
+```
+
+Reads `sources/html/cleaned/act-print-957.bn.html`. Writes `data/parsed/bn.json`. Exits non-zero if validation fails.
+
+6. Chunk Bengali:
+
+```bash
+.venv/bin/python chunker/bn.py
+```
+
+Reads `data/parsed/bn.json`. Writes `data/chunks/bn.json`. Exits non-zero if validation fails.
 
 ## Parse walk
 
@@ -51,7 +67,7 @@ The article number lives in `.txt-details`, not `.txt-head`. Part and chapter he
 2. For each article row, emit one parent with citation, title, and full article text.
 3. Emit children:
    - clauses, with nested subclauses, items, provisos, omitted stubs, and continuation kept in the clause text
-   - definitions as separate children, including Article 152 and inline definitions in 58, 73A, 81, 95, and 102
+   - definitions as separate children, including Article 152 / ১৫২ and inline definitions in 58, 73A, 81, 95, and 102 / ৫৮, ৭৩ক, ৮১, ৯৫, and ১০২
    - article-level subclauses when the article has no numbered clauses
    - article-level provisos
    - intro / continuation children when those units exist beside children
@@ -61,10 +77,9 @@ The article number lives in `.txt-details`, not `.txt-head`. Part and chapter he
 
 Not built yet:
 
-1. Bengali parser and chunker, same parent-child contract.
-2. Embed child chunks.
-3. Retrieve children, then expand to the parent article or preamble.
-4. Answer with citation metadata.
+1. Embed child chunks.
+2. Retrieve children, then expand to the parent article or preamble.
+3. Answer with citation metadata.
 
 ## Verification habit
 

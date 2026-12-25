@@ -256,10 +256,10 @@ First nested level is a letter:
 - EN: `(a) (b) (c) ...`
 - BN: `(ক) (খ) (গ) ...`
 
-Second nested level is a roman numeral or doubled letter:
+Second nested level:
 
-- EN: `(i) (ii) (iii)`, also omitted markers for `(aa)`, `(dd)`
-- BN: doubled letters such as `(কক)`, `(ঘঘ)` appear in omission notes
+- EN: roman numerals `(i) (ii) (iii)`, also omitted markers for `(aa)`, `(dd)`
+- BN: vowels `(অ) (আ) (ই) (ঈ) (উ)`. Doubled letters such as `(কক)`, `(ঘঘ)` appear in omission notes. Article ৮৮ has same-line `(খ) (অ)`.
 
 Article 2 / অনুচ্ছেদ ২ has sub-clauses and no numbered clauses:
 

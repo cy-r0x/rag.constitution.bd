@@ -1,6 +1,6 @@
 # Architecture
 
-RAG corpus for the Constitution of Bangladesh. English parse and chunking exist. Bengali parse, embeddings, retrieval, and answering are not built yet.
+RAG corpus for the Constitution of Bangladesh. English and Bengali parse and chunking exist. Embeddings, retrieval, and answering are not built yet.
 
 ## Sources
 
@@ -24,7 +24,7 @@ raw HTML
   -> embed / index / retrieve   [not built]
 ```
 
-English is implemented through chunking. Bengali HTML is saved and cleaned, but there is no `parser/bn.py` or `chunker/bn.py`.
+English and Bengali are implemented through chunking.
 
 ## Code layout
 
@@ -32,10 +32,14 @@ English is implemented through chunking. Bengali HTML is saved and cleaned, but 
 |---|---|
 | `scripts/clean_html.py` | Collapse print-template whitespace. English also strips ZW chars. |
 | `parser/en.py` | Walk cleaned English HTML into a document tree. |
+| `parser/bn.py` | Walk cleaned Bengali HTML into a document tree. |
 | `chunker/en.py` | Turn the English tree into parent-child chunks. |
+| `chunker/bn.py` | Turn the Bengali tree into parent-child chunks. |
 | `docs/html-patterns.md` | HTML contract for parsing and chunking. |
 | `data/parsed/en.json` | Parsed English constitution. |
+| `data/parsed/bn.json` | Parsed Bengali constitution. |
 | `data/chunks/en.json` | English parent-child chunks. |
+| `data/chunks/bn.json` | Bengali parent-child chunks. |
 
 ## Parsed English tree
 
@@ -50,6 +54,12 @@ Each article keeps full `text` plus structure: `intro`, `clauses`, `subclauses`,
 
 Current English parse stats: 13 parts, 14 chapters, 170 articles, 4 omitted rows, 277 clauses, 49 definitions, 11 omitted stubs, 106 footnotes.
 
+## Parsed Bengali tree
+
+`data/parsed/bn.json` uses the same tree shape as English. Article numbers, clause numbers, and labels stay in Bengali: `১৫২`, `২ক`, `(ক)`, `(অ)`.
+
+Current Bengali parse stats: 13 parts, 14 chapters, 170 articles, 4 omitted rows, 277 clauses, 50 definitions, 10 omitted stubs, 107 footnotes.
+
 ## Chunk model
 
 Parent-child RAG:
@@ -60,6 +70,8 @@ Parent-child RAG:
 Every chunk carries `chunk_id`, `parent_id`, `role`, `kind`, part/chapter/article metadata, `citation`, `text`, `footnote_ids`, and `is_omitted`. Parents also list `child_ids`.
 
 Current English chunk stats: 171 parents, 472 children, 643 chunks, 277 clause children, 49 definition children, 48 article-level subclause children.
+
+Current Bengali chunk stats: 171 parents, 474 children, 645 chunks, 277 clause children, 50 definition children, 48 article-level subclause children.
 
 ## Runtime
 

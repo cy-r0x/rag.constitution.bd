@@ -14,7 +14,7 @@
 - Keep source typos such as `formar`, `heen`, `Beneficient`, and `sub-caluse`.
 - Footnotes become `[fn:N]` in parsed and chunked text. Footnote bodies stay in the footnotes map.
 - English cleaning strips ZW chars so the official title stays `The Constitution of the People’s Republic of Bangladesh`.
-- Bengali cleaning still turns ZW chars into spaces. Revisit that when the Bengali parser is written, because ZWNJ can be meaningful in Bengali.
+- Bengali cleaning still turns ZW chars into spaces. Parsed Bengali text matches the cleaned HTML. Raw Bengali HTML matches after that same ZW-to-space step. Two ZWNJ characters remain in the cleaned footnote 1 title and are kept in the parsed footnotes map.
 
 ## Structure
 
@@ -25,6 +25,12 @@
 - Keep standalone omitted stubs as their own units. Do not glue them onto the previous clause or subclause.
 - Keep closing continuation lines in `continuation`, not copied into `intro` or clause lead-in text.
 - Article 81 `(a)`–`(f)` belong to the `Money Bill` definition.
+- Bengali metadata keeps source forms: article `১৫২`, clause `২ক`, subclause `ক`, item `অ`.
+- Bengali nested items are `(অ)` `(আ)` `(ই)` `(ঈ)` `(উ)`, not roman numerals.
+- Article 148 `[২(ক)` is parsed as clause `২ক`. The source spelling stays in article `text`.
+- Same-line `(খ) (অ)` in Article ৮৮ is split into subclause `(খ)` and item `(অ)`.
+- Bengali list items can omit closing punctuation. If the next line is the parent sentence’s finite verb, keep it in `continuation`.
+- Article ১৪১ক keeps the live proviso, then the omitted proviso, in source order.
 
 ## Chunking
 

@@ -2,8 +2,6 @@
 
 ## Not built yet
 
-- Bengali parser (`parser/bn.py`) and `data/parsed/bn.json`.
-- Bengali chunker (`chunker/bn.py`) and `data/chunks/bn.json`.
 - Embedding, index, retrieval, and answer generation.
 - README still only contains the project title.
 
@@ -14,8 +12,7 @@
 
 ## Language follow-ups
 
-- Bengali cleaner currently replaces ZW chars with spaces. Confirm whether Bengali needs those characters kept.
-- Bengali article 148 has a known HTML anomaly: `[২(ক)` instead of `(২ক)`.
+- Bengali cleaner currently replaces ZW chars with spaces. Parsed text follows the cleaned HTML. Raw ZWNJ in `বিস্‌মিল্লাহির-রহ্‌মানির` and `তদ্‌বহির্ভূত` is not restored.
 - Bengali footnote count on the print page is 107, English is 106.
 
 ## Repo state
@@ -26,4 +23,4 @@
 ## Chunking notes to watch
 
 - Clause children currently omit nested definition text. The definition is a sibling child. Retrieval that needs both must use parent expansion or both children.
-- Omitted chapter/part parent text repeats `[OMITTED]` because citation and title are the same.
+- Omitted chapter/part parent text repeats the omitted title because citation and title are the same: `[OMITTED]` in English, `[ বিলুপ্ত]` or `[বিলুপ্ত]` in Bengali.
