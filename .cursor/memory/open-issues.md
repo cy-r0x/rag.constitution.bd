@@ -2,8 +2,8 @@
 
 ## Not built yet
 
-- Retrieval and answer generation.
 - README still only contains the project title.
+- The current answer model is a small 1.5B instruct model.
 
 ## Source limits
 

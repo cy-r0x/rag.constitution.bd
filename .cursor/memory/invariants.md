@@ -79,10 +79,16 @@ These must stay true unless the official source itself changes.
 - Child ids match `data/embeddings/children.json`.
 - Seed validation must pass before treating the database as current.
 
+## Retrieval
+
+- Retrieval searches child embeddings only, then expands to the parent row.
+- `OLLAMA_MODEL` is an instruct model.
+
 ## Process
 
 - Use `.venv/bin/python`.
 - Embedding reads `EMBEDDER_MODEL_NAME`, `EMBEDDER_MODEL_DIM`, `PASSAGE_PREFIX`, and `QUERY_PREFIX` from `.env`.
 - Database access reads `DATABASE_URL` from `.env`.
+- Retrieval and answering read `OLLAMA_HOST`, `OLLAMA_MODEL`, and `RETRIEVE_TOP_K` from `.env`.
 - Parser and chunker validation must pass before treating output as current.
 - Do not commit unless asked.

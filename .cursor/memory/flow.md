@@ -57,6 +57,14 @@ Reads `data/chunks/en.json` and `data/chunks/bn.json`, plus model settings from 
 
 Reads chunk JSON, embedding artifacts, and `DATABASE_URL` from `.env`. Creates `chunks` if needed, replaces table rows, and exits non-zero if validation fails.
 
+9. Retrieve:
+
+```bash
+.venv/bin/python retrieve/retrieve.py "What is the capital of Bangladesh?"
+```
+
+Embeds the query, searches child vectors in Neon, and prints each hit with its parent article. Add `--answer` to generate a reply with the local instruct model.
+
 ## Parse walk
 
 From `docs/html-patterns.md`:
@@ -89,12 +97,9 @@ The article number lives in `.txt-details`, not `.txt-head`. Part and chapter he
    - intro / continuation children when those units exist beside children
    - one body child when the article has no smaller units
 
-## Later flow
+## Answer flow
 
-Not built yet:
-
-1. Retrieve children from pgvector, then expand to the parent article or preamble.
-2. Answer with citation metadata.
+`--answer` sends the retrieved child and parent excerpts to the Ollama instruct model named in `OLLAMA_MODEL`.
 
 ## Verification habit
 

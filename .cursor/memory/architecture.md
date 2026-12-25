@@ -1,6 +1,6 @@
 # Architecture
 
-RAG corpus for the Constitution of Bangladesh. English and Bengali parse, chunking, child embeddings, and Neon pgvector storage exist. Retrieval and answering are not built yet.
+RAG corpus for the Constitution of Bangladesh. English and Bengali parse, chunking, child embeddings, Neon pgvector storage, and retrieval exist.
 
 ## Sources
 
@@ -25,10 +25,11 @@ raw HTML
   -> data/embeddings/
   -> db/seed.py
   -> Neon Postgres + pgvector
-  -> retrieve / answer   [not built]
+  -> retrieve/retrieve.py
+  -> optional answer with local Ollama instruct model
 ```
 
-English and Bengali are implemented through child-chunk embeddings and Neon storage.
+English and Bengali are implemented through retrieval over Neon child embeddings.
 
 ## Code layout
 
@@ -42,7 +43,8 @@ English and Bengali are implemented through child-chunk embeddings and Neon stor
 | `embedder/embed.py` | Embed English and Bengali child chunks locally. |
 | `db/schema.sql` | Neon table for parent-child chunks and 384-d vectors. |
 | `db/seed.py` | Create the schema and load chunks plus child embeddings. |
-| `.env.example` | Embedding settings and Neon `DATABASE_URL` template. |
+| `retrieve/retrieve.py` | Retrieve child hits from pgvector and expand to parent articles. |
+| `.env.example` | Embedding, Neon, Ollama, and retrieval settings template. |
 | `docs/html-patterns.md` | HTML contract for parsing and chunking. |
 | `requirements.txt` | Python dependencies for parse, chunk, embed, and Postgres. |
 | `data/parsed/en.json` | Parsed English constitution. |
@@ -102,6 +104,13 @@ Neon Postgres stores the corpus. `DATABASE_URL` lives in `.env`.
 - Parents are stored without embeddings. Children keep the 384-d vector.
 - HNSW cosine index on child embeddings
 - Current rows: 342 parents, 946 children
+
+## Retrieval
+
+- Query embedding uses the same local E5 model and `QUERY_PREFIX`.
+- Search runs over child vectors in Neon, then expands each hit to its parent.
+- Answer generation uses local Ollama model `qwen2.5:1.5b-instruct`.
+- `OLLAMA_MODEL` must be an instruct model.
 
 ## Runtime
 

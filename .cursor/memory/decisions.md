@@ -56,6 +56,12 @@
 - `DATABASE_URL` lives in `.env`. `.env.example` keeps a placeholder.
 - Store parents and children in `chunks`. Embeddings stay on children only.
 
+## Retrieval and answering
+
+- Retrieve child chunks from Neon pgvector, then expand to the parent.
+- Use a local Ollama instruct model. Current model is `qwen2.5:1.5b-instruct`.
+- `OLLAMA_HOST`, `OLLAMA_MODEL`, and `RETRIEVE_TOP_K` live in `.env`.
+
 ## Verification
 
 - Exact match means text and structure.

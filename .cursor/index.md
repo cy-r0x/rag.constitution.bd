@@ -5,8 +5,8 @@ Start here. The files under `memory/` are the working notes for this repo.
 | File | What it is |
 |---|---|
 | `memory/architecture.md` | System shape: sources, pipeline stages, code layout, parsed tree, chunk model, Neon store. |
-| `memory/flow.md` | How to run clean, parse, chunk, embed, and seed, plus the parse/chunk walk and later RAG steps. |
-| `memory/decisions.md` | Choices already made about sources, text handling, structure, chunking, embeddings, database, and verification. |
+| `memory/flow.md` | How to run clean, parse, chunk, embed, seed, and retrieve, plus the parse/chunk walk. |
+| `memory/decisions.md` | Choices already made about sources, text handling, structure, chunking, embeddings, database, retrieval, and verification. |
 | `memory/open-issues.md` | Unbuilt work, source limits, Bengali follow-ups, and repo state. |
 | `memory/invariants.md` | Counts, ids, and match rules that must stay true. |
 | `rules/karpathy-guidelines.mdc` | Always-on coding guidelines for this project. |
@@ -17,7 +17,8 @@ Related repo docs outside `.cursor/`:
 |---|---|
 | `docs/html-patterns.md` | HTML contract for the print pages, parser, and parent-child chunks. |
 | `requirements.txt` | Python dependencies for parse, chunk, embed, and Postgres. |
-| `.env.example` | Embedding settings and Neon `DATABASE_URL` template. |
+| `.env.example` | Embedding, Neon, Ollama, and retrieval settings template. |
 | `db/schema.sql` | Neon `chunks` table and pgvector index. |
 | `db/seed.py` | Load parent-child chunks and child embeddings into Neon. |
+| `retrieve/retrieve.py` | Retrieve child hits from pgvector and expand to parents. |
 | `README.md` | Repo title only. |
