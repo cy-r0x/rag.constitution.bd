@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import json
+import os
+import signal
 import sys
 from pathlib import Path
 
@@ -18,6 +20,32 @@ from retrieve.common import require_env
 from retrieve.ollama import ollama_chat_stream
 from retrieve.query import understand_query
 from retrieve.retrieve import retrieve
+
+REQUIRED_ENV = (
+    "EMBEDDER_MODEL_NAME",
+    "EMBEDDER_MODEL_DIM",
+    "PASSAGE_PREFIX",
+    "QUERY_PREFIX",
+    "DATABASE_URL",
+    "OLLAMA_HOST",
+    "OLLAMA_MODEL",
+    "RETRIEVE_TOP_K",
+    "PARAPHRASE_COUNT",
+    "RERANKER_MODEL_NAME",
+)
+
+
+def require_env_settings() -> None:
+    missing = [name for name in REQUIRED_ENV if not (os.getenv(name) or "").strip()]
+    if not missing:
+        return
+    message = "missing .env values: " + ", ".join(missing)
+    print(message, file=sys.stderr)
+    os.kill(os.getpid(), signal.SIGTERM)
+    raise RuntimeError(message)
+
+
+require_env_settings()
 
 app = Flask(__name__)
 

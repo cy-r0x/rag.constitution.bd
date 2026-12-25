@@ -29,4 +29,4 @@ Related repo docs outside `.cursor/`:
 | `retrieve/answer.py` | Cited answers, omitted-provision answers, and refusals. |
 | `retrieve/ollama.py` | Local Ollama instruct-model calls. |
 | `retrieve/common.py` | Shared retrieval settings, database access, and text helpers. |
-| `README.md` | Repo title only. |
+| `README.md` | Project overview: architecture, data flow, retrieval, setup, and diagrams. |
