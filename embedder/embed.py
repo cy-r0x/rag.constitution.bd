@@ -73,16 +73,22 @@ def child_chunks(doc: dict[str, Any]) -> list[dict[str, Any]]:
     return [chunk for chunk in doc["chunks"] if chunk.get("role") == "child"]
 
 
+_MODEL: TextEmbedding | None = None
+
+
 def load_model() -> TextEmbedding:
-    TextEmbedding.add_custom_model(
-        model=MODEL_NAME,
-        pooling=PoolingType.MEAN,
-        normalization=True,
-        sources=ModelSource(hf=MODEL_NAME),
-        dim=MODEL_DIM,
-        model_file="onnx/model.onnx",
-    )
-    return TextEmbedding(model_name=MODEL_NAME)
+    global _MODEL
+    if _MODEL is None:
+        TextEmbedding.add_custom_model(
+            model=MODEL_NAME,
+            pooling=PoolingType.MEAN,
+            normalization=True,
+            sources=ModelSource(hf=MODEL_NAME),
+            dim=MODEL_DIM,
+            model_file="onnx/model.onnx",
+        )
+        _MODEL = TextEmbedding(model_name=MODEL_NAME)
+    return _MODEL
 
 
 def embed_passages(model: TextEmbedding, texts: list[str]) -> np.ndarray:

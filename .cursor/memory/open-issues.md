@@ -4,6 +4,8 @@
 
 - README still only contains the project title.
 - The current answer model is a small 1.5B instruct model. It can omit a restriction phrase even when the right article is retrieved first.
+- Case retrieval still has no reranker. Later hits in a case can still be off-topic after the needed articles appear.
+- The 1.5B instruct model often restates case facts instead of writing constitution language. Retrieval then depends mainly on the fact sentences and hybrid search.
 
 ## Source limits
 

@@ -63,7 +63,7 @@ Reads chunk JSON, embedding artifacts, and `DATABASE_URL` from `.env`. Creates `
 .venv/bin/python retrieve/retrieve.py "What is the capital of Bangladesh?"
 ```
 
-Extracts search phrases, embeds each one, searches child vectors in Neon, fuses the lists, and prints each hit with its parent article. Add `--answer` to generate a cited reply with the local instruct model.
+Simple questions extract extra search phrases. Multi-sentence cases are split into fact sentences, and the instruct model may add legal search phrases from those facts. Each phrase uses dense plus keyword search in Neon, then the lists are fused. The CLI prints each hit with its parent article. Add `--answer` to generate a cited reply with the local instruct model. Use `--no-paraphrase` or `--no-decompose` to turn those steps off.
 
 ## Parse walk
 

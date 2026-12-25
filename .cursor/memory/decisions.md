@@ -59,7 +59,11 @@
 ## Retrieval and answering
 
 - Retrieve child chunks from Neon pgvector, then expand to the parent.
-- Paraphrase by extracting extra search phrases, then fuse the hit lists with Reciprocal Rank Fusion.
+- Keep dense search and add Postgres keyword search. Fuse the two lists with weighted Reciprocal Rank Fusion.
+- Keyword search uses `english` for English and `simple` plus prefix matching for Bengali. Query tokens come from the case text itself.
+- Paraphrase simple questions by extracting extra search phrases. Keep a paraphrase only when it stays in the query language and overlaps the question.
+- Split a multi-sentence case into fact sentences. The instruct model may add extra legal search phrases from those facts. Retrieve each issue and merge so more than one article can surface.
+- Search only the query language. Skip omitted children and fragments shorter than 24 characters.
 - Answers must stay grounded in retrieved excerpts, cite the article, and avoid generic replies.
 - Use a local Ollama instruct model. Current model is `qwen2.5:1.5b-instruct`.
 - `OLLAMA_HOST`, `OLLAMA_MODEL`, `RETRIEVE_TOP_K`, and `PARAPHRASE_COUNT` live in `.env`.

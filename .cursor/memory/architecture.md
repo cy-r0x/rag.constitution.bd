@@ -43,7 +43,7 @@ English and Bengali are implemented through retrieval over Neon child embeddings
 | `embedder/embed.py` | Embed English and Bengali child chunks locally. |
 | `db/schema.sql` | Neon table for parent-child chunks and 384-d vectors. |
 | `db/seed.py` | Create the schema and load chunks plus child embeddings. |
-| `retrieve/retrieve.py` | Retrieve child hits from pgvector and expand to parent articles. |
+| `retrieve/retrieve.py` | Decompose cases, hybrid-search child hits, and expand to parent articles. |
 | `.env.example` | Embedding, Neon, Ollama, and retrieval settings template. |
 | `docs/html-patterns.md` | HTML contract for parsing and chunking. |
 | `requirements.txt` | Python dependencies for parse, chunk, embed, and Postgres. |
@@ -103,13 +103,16 @@ Neon Postgres stores the corpus. `DATABASE_URL` lives in `.env`.
 - Table: `chunks`
 - Parents are stored without embeddings. Children keep the 384-d vector.
 - HNSW cosine index on child embeddings
+- `search_vector` plus GIN index for keyword search: `english` for English rows, `simple` for Bengali rows
 - Current rows: 342 parents, 946 children
 
 ## Retrieval
 
-- The instruct model extracts extra search phrases from the question. The original query stays first.
-- Each phrase is embedded with the local E5 model and `QUERY_PREFIX`.
-- Child hits from every phrase are fused with Reciprocal Rank Fusion, then expanded to the parent.
+- Simple questions keep the original query first. The instruct model may add extra search phrases that stay in the same language and overlap the question.
+- A multi-sentence case is split into fact sentences. The instruct model may add extra legal search phrases from those facts.
+- Each search string uses hybrid retrieval: dense pgvector search plus Postgres keyword search, fused with weighted Reciprocal Rank Fusion.
+- Case hits are merged issue by issue so more than one article can appear.
+- Search stays in the query language. Omitted children and very short fragments are skipped.
 - Answer generation uses local Ollama model `qwen2.5:1.5b-instruct` and must cite the article.
 - `OLLAMA_MODEL` must be an instruct model.
 

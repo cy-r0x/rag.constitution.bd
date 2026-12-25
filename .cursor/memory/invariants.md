@@ -77,12 +77,15 @@ These must stay true unless the official source itself changes.
 - Neon `chunks` holds 342 parents and 946 children.
 - Only children have 384-d embeddings.
 - Child ids match `data/embeddings/children.json`.
+- Child rows keep a `search_vector` for keyword retrieval.
 - Seed validation must pass before treating the database as current.
 
 ## Retrieval
 
-- Retrieval searches child embeddings only, then expands to the parent row.
-- The original query is always included in the search-phrase list.
+- Retrieval searches child rows only, then expands to the parent row.
+- Simple questions keep the original query first in the search-phrase list.
+- Case retrieval searches the fact sentences, plus any legal search phrases the instruct model writes from those facts.
+- Search stays in the query language.
 - `OLLAMA_MODEL` is an instruct model.
 
 ## Process

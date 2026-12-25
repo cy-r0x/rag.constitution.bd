@@ -113,6 +113,21 @@ def seed(conn: psycopg.Connection) -> dict[str, int]:
             record, vector = by_id[chunk["chunk_id"]]
             child_rows.append(chunk_row(chunk, record.get("embed_text"), vector))
         cur.executemany(INSERT_SQL, child_rows)
+        cur.execute(
+            """
+            UPDATE chunks
+            SET search_vector = CASE
+              WHEN language = 'en' THEN to_tsvector(
+                'english',
+                concat_ws(' ', citation, article_title, term, text)
+              )
+              ELSE to_tsvector(
+                'simple',
+                concat_ws(' ', citation, article_title, term, text)
+              )
+            END
+            """
+        )
     conn.commit()
     return {
         "parents": len(parents),

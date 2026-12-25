@@ -23,11 +23,16 @@ CREATE TABLE IF NOT EXISTS chunks (
   is_omitted BOOLEAN NOT NULL DEFAULT FALSE,
   child_ids JSONB,
   embed_text TEXT,
-  embedding vector(384)
+  embedding vector(384),
+  search_vector tsvector
 );
+
+ALTER TABLE chunks ADD COLUMN IF NOT EXISTS search_vector tsvector;
 
 CREATE INDEX IF NOT EXISTS chunks_parent_id_idx ON chunks (parent_id);
 CREATE INDEX IF NOT EXISTS chunks_language_role_idx ON chunks (language, role);
 CREATE INDEX IF NOT EXISTS chunks_embedding_hnsw_idx
   ON chunks USING hnsw (embedding vector_cosine_ops)
   WHERE embedding IS NOT NULL;
+CREATE INDEX IF NOT EXISTS chunks_search_vector_idx
+  ON chunks USING gin (search_vector);

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Paraphrase a question, retrieve constitution children, and answer from the hits."""
+"""Decompose cases, hybrid-search constitution children, and answer from the hits."""
 
 from __future__ import annotations
 
@@ -27,6 +27,39 @@ from embedder.embed import QUERY_PREFIX, load_model  # noqa: E402
 load_dotenv(ROOT / ".env")
 RRF_K = 60
 JSON_RE = re.compile(r"\{.*\}", re.DOTALL)
+TOKEN_RE = re.compile(r"[A-Za-z0-9]+|[\u0980-\u09FF]+")
+STOPWORDS = {
+    "a", "an", "the", "and", "or", "of", "to", "in", "on", "for", "with", "by",
+    "is", "are", "was", "were", "be", "been", "this", "that", "these", "those",
+    "it", "its", "as", "at", "from", "using", "says", "said", "handle", "case",
+    "constitution", "bangladesh", "article", "articles", "government", "law",
+    "laws", "person", "state", "part", "right", "rights", "violated", "violation",
+    "what", "where", "who", "when", "why", "how", "can", "could", "should",
+    "does", "did", "do", "বাংলাদেশের", "বাংলাদেশ", "কোথায়", "কোথায়", "কি", "কী",
+    "কোন", "এবং", "করে", "করেছে", "করেছেন", "একজন", "একটি", "সম্পর্কে",
+    "দিয়েছে", "দিয়েছে", "they", "them", "their", "no", "তার", "তারা",
+}
+MIN_CHILD_CHARS = 24
+META_SENTENCE_RE = re.compile(
+    r"handle this case|violated the constitution|using the constitution|"
+    r"এই মামলা|সংবিধান লঙ্ঘন",
+    re.IGNORECASE,
+)
+HIT_SQL = """
+          child.chunk_id,
+          child.language,
+          child.kind,
+          child.citation,
+          child.article_no,
+          child.article_title,
+          child.clause_no,
+          child.term,
+          child.text,
+          parent.chunk_id,
+          parent.citation,
+          parent.article_title,
+          parent.text
+"""
 
 
 def require_env(name: str) -> str:
@@ -55,7 +88,7 @@ def ollama_chat(messages: list[dict[str, str]]) -> str:
         "model": model_name,
         "stream": False,
         "messages": messages,
-        "options": {"temperature": 0.2},
+        "options": {"temperature": 0},
     }
     request = urllib.request.Request(
         f"{host}/api/chat",
@@ -103,12 +136,84 @@ def parse_paraphrases(raw: str) -> list[str]:
     return lines
 
 
+def content_tokens(text: str) -> set[str]:
+    return {
+        token.casefold()
+        for token in TOKEN_RE.findall(text)
+        if token.casefold() not in STOPWORDS and len(token) >= 3
+    }
+
+
+def overlaps_query(query: str, phrase: str) -> bool:
+    query_tokens = content_tokens(query)
+    phrase_tokens = content_tokens(phrase)
+    if not query_tokens or query_tokens & phrase_tokens:
+        return True
+    return any(
+        left.startswith(right) or right.startswith(left)
+        for left in query_tokens
+        for right in phrase_tokens
+    )
+
+
 def usable_paraphrase(text: str) -> bool:
     if len(text) < 3 or len(text) > 160:
         return False
     lowered = text.casefold()
     blocked = ("{", "}", "paraphrases", "u.s.", "first amendment", "united states")
+    if lowered.startswith(("yes,", "no,", "yes ", "no ")):
+        return False
     return not any(token in lowered for token in blocked)
+
+
+def content_sentences(query: str) -> list[str]:
+    sentences = []
+    for part in re.split(r"(?<=[.!?।])\s+", query):
+        text = part.strip()
+        if len(text) < 20 or META_SENTENCE_RE.search(text):
+            continue
+        sentences.append(text)
+    return unique_keep_order(sentences)
+
+
+def looks_like_case(query: str) -> bool:
+    return len(content_sentences(query)) >= 2
+
+
+def llm_case_phrases(query: str, limit: int) -> list[str]:
+    raw = ollama_chat(
+        [
+            {
+                "role": "system",
+                "content": (
+                    "Read a case about the Constitution of Bangladesh.\n"
+                    "Write short search phrases for the legal issues raised by the facts.\n"
+                    "One phrase per line. Use only the given facts. "
+                    "No numbering. No explanation. Do not answer the case."
+                ),
+            },
+            {
+                "role": "user",
+                "content": f"Case:\n{query}\nWrite {limit} search phrases.",
+            },
+        ]
+    )
+    phrases = []
+    for item in parse_paraphrases(raw):
+        if not usable_paraphrase(item):
+            continue
+        if has_bengali(item) != has_bengali(query):
+            continue
+        phrases.append(item)
+    return unique_keep_order(phrases)[:limit]
+
+
+def decompose_case(query: str) -> list[str]:
+    sentences = content_sentences(query)
+    if len(sentences) < 2:
+        return [query]
+    phrases = llm_case_phrases(query, max(len(sentences), 2))
+    return unique_keep_order([*sentences, *phrases])
 
 
 def paraphrase_query(query: str, count: int) -> list[str]:
@@ -128,7 +233,13 @@ def paraphrase_query(query: str, count: int) -> list[str]:
             },
         ]
     )
-    paraphrases = [item for item in parse_paraphrases(raw) if usable_paraphrase(item)]
+    paraphrases = [
+        item
+        for item in parse_paraphrases(raw)
+        if usable_paraphrase(item)
+        and has_bengali(item) == has_bengali(query)
+        and overlaps_query(query, item)
+    ]
     return unique_keep_order([query, *paraphrases])[: count + 1]
 
 
@@ -140,61 +251,141 @@ def embed_queries(queries: list[str]) -> list[np.ndarray]:
     return vectors
 
 
-def search_children(conn: psycopg.Connection, query_vec: np.ndarray, limit: int) -> list[dict[str, Any]]:
-    sql = """
+def hit_from_row(row: tuple[Any, ...]) -> dict[str, Any]:
+    return {
+        "chunk_id": row[0],
+        "language": row[1],
+        "kind": row[2],
+        "citation": row[3],
+        "article_no": row[4],
+        "article_title": row[5],
+        "clause_no": row[6],
+        "term": row[7],
+        "text": row[8],
+        "parent_id": row[9],
+        "parent_citation": row[10],
+        "parent_title": row[11],
+        "parent_text": row[12],
+        "score": float(row[13]),
+    }
+
+
+def ensure_search_index(conn: psycopg.Connection) -> None:
+    with conn.cursor() as cur:
+        cur.execute("ALTER TABLE chunks ADD COLUMN IF NOT EXISTS search_vector tsvector")
+        cur.execute(
+            """
+            UPDATE chunks
+            SET search_vector = CASE
+              WHEN language = 'en' THEN to_tsvector(
+                'english',
+                concat_ws(' ', citation, article_title, term, text)
+              )
+              ELSE to_tsvector(
+                'simple',
+                concat_ws(' ', citation, article_title, term, text)
+              )
+            END
+            WHERE search_vector IS NULL
+            """
+        )
+        cur.execute(
+            """
+            CREATE INDEX IF NOT EXISTS chunks_search_vector_idx
+            ON chunks USING gin (search_vector)
+            """
+        )
+    conn.commit()
+
+
+def keyword_tsquery(text: str) -> str | None:
+    tokens = []
+    seen: set[str] = set()
+    for token in TOKEN_RE.findall(text):
+        key = token.casefold()
+        if key in STOPWORDS or len(token) < 2 or key in seen:
+            continue
+        seen.add(key)
+        tokens.append(token)
+        if len(tokens) >= 24:
+            break
+    if not tokens:
+        return None
+    return " | ".join(f"{token}:*" for token in tokens[:24])
+
+
+def query_language(query: str) -> str:
+    return "bn" if has_bengali(query) else "en"
+
+
+def search_children(
+    conn: psycopg.Connection,
+    query_vec: np.ndarray,
+    limit: int,
+    language: str,
+) -> list[dict[str, Any]]:
+    sql = f"""
         SELECT
-          child.chunk_id,
-          child.language,
-          child.kind,
-          child.citation,
-          child.article_no,
-          child.article_title,
-          child.clause_no,
-          child.term,
-          child.text,
-          parent.chunk_id,
-          parent.citation,
-          parent.article_title,
-          parent.text,
+          {HIT_SQL},
           1 - (child.embedding <=> %s) AS score
         FROM chunks child
         JOIN chunks parent ON parent.chunk_id = child.parent_id
-        WHERE child.role = 'child' AND child.embedding IS NOT NULL
+        WHERE child.role = 'child'
+          AND child.embedding IS NOT NULL
+          AND child.language = %s
+          AND child.is_omitted = FALSE
+          AND char_length(child.text) >= {MIN_CHILD_CHARS}
         ORDER BY child.embedding <=> %s
         LIMIT %s
     """
-    hits: list[dict[str, Any]] = []
     with conn.cursor() as cur:
-        cur.execute(sql, (query_vec, query_vec, limit))
-        for row in cur.fetchall():
-            hits.append(
-                {
-                    "chunk_id": row[0],
-                    "language": row[1],
-                    "kind": row[2],
-                    "citation": row[3],
-                    "article_no": row[4],
-                    "article_title": row[5],
-                    "clause_no": row[6],
-                    "term": row[7],
-                    "text": row[8],
-                    "parent_id": row[9],
-                    "parent_citation": row[10],
-                    "parent_title": row[11],
-                    "parent_text": row[12],
-                    "score": float(row[13]),
-                }
-            )
-    return hits
+        cur.execute(sql, (query_vec, language, query_vec, limit))
+        return [hit_from_row(row) for row in cur.fetchall()]
 
 
-def fuse_hits(ranked_lists: list[list[dict[str, Any]]], top_k: int) -> list[dict[str, Any]]:
+def search_keywords(
+    conn: psycopg.Connection,
+    query: str,
+    limit: int,
+    language: str,
+) -> list[dict[str, Any]]:
+    if len(query) > 240:
+        return []
+    tsquery = keyword_tsquery(query)
+    if tsquery is None:
+        return []
+    config = "simple" if has_bengali(query) else "english"
+    sql = f"""
+        SELECT
+          {HIT_SQL},
+          ts_rank(child.search_vector, to_tsquery(%s, %s)) AS score
+        FROM chunks child
+        JOIN chunks parent ON parent.chunk_id = child.parent_id
+        WHERE child.role = 'child'
+          AND child.language = %s
+          AND child.search_vector @@ to_tsquery(%s, %s)
+          AND child.is_omitted = FALSE
+          AND char_length(child.text) >= {MIN_CHILD_CHARS}
+        ORDER BY score DESC, child.chunk_id
+        LIMIT %s
+    """
+    with conn.cursor() as cur:
+        cur.execute(sql, (config, tsquery, language, config, tsquery, limit))
+        return [hit_from_row(row) for row in cur.fetchall()]
+
+
+def fuse_hits(
+    ranked_lists: list[list[dict[str, Any]]],
+    top_k: int,
+    weights: list[float] | None = None,
+) -> list[dict[str, Any]]:
     fused: dict[str, dict[str, Any]] = {}
     scores: dict[str, float] = {}
-    for hits in ranked_lists:
+    for index, hits in enumerate(ranked_lists):
+        weight = 1.0 if weights is None else weights[index]
         for rank, hit in enumerate(hits, start=1):
             chunk_id = hit["chunk_id"]
-            scores[chunk_id] = scores.get(chunk_id, 0.0) + 1.0 / (RRF_K + rank)
+            scores[chunk_id] = scores.get(chunk_id, 0.0) + weight / (RRF_K + rank)
             if chunk_id not in fused:
                 fused[chunk_id] = dict(hit)
     ordered = sorted(scores, key=lambda chunk_id: scores[chunk_id], reverse=True)[:top_k]
@@ -206,14 +397,90 @@ def fuse_hits(ranked_lists: list[list[dict[str, Any]]], top_k: int) -> list[dict
     return results
 
 
-def retrieve(query: str, top_k: int, paraphrase: bool = True) -> tuple[list[str], list[dict[str, Any]]]:
-    queries = paraphrase_query(query, int(require_env("PARAPHRASE_COUNT"))) if paraphrase else [query]
+def hybrid_search(
+    conn: psycopg.Connection,
+    query_text: str,
+    query_vec: np.ndarray,
+    language: str,
+    limit: int,
+) -> list[dict[str, Any]]:
+    dense_hits = search_children(conn, query_vec, limit, language)
+    keyword_hits = search_keywords(conn, query_text, limit, language)
+    return fuse_hits([dense_hits, keyword_hits], limit, weights=[1.0, 0.5])
+
+
+def unique_article_hits(hits: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    seen: set[str] = set()
+    unique: list[dict[str, Any]] = []
+    for hit in hits:
+        key = str(hit.get("article_no") or hit["chunk_id"])
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append(hit)
+    return unique
+
+
+def merge_issue_hits(
+    ranked_lists: list[list[dict[str, Any]]],
+    top_k: int,
+) -> list[dict[str, Any]]:
+    issue_lists = [unique_article_hits(hits) for hits in ranked_lists]
+    merged: list[dict[str, Any]] = []
+    seen_chunks: set[str] = set()
+    seen_articles: set[str] = set()
+    max_len = max((len(hits) for hits in issue_lists), default=0)
+    for rank in range(max_len):
+        for hits in issue_lists:
+            if rank >= len(hits):
+                continue
+            hit = hits[rank]
+            article = str(hit.get("article_no") or hit["chunk_id"])
+            if hit["chunk_id"] in seen_chunks or article in seen_articles:
+                continue
+            seen_chunks.add(hit["chunk_id"])
+            seen_articles.add(article)
+            item = dict(hit)
+            item["score"] = 1.0 / (rank + 1)
+            merged.append(item)
+            if len(merged) >= top_k:
+                return merged
+    return merged
+
+
+def retrieve(
+    query: str,
+    top_k: int,
+    paraphrase: bool = True,
+    decompose: bool = True,
+) -> tuple[list[str], list[dict[str, Any]]]:
+    language = query_language(query)
+    case_issues = decompose_case(query) if decompose and looks_like_case(query) else []
+    if case_issues:
+        queries = case_issues
+        result_k = max(top_k, 8)
+        candidate_k = max(result_k * 2, 8)
+        vectors = embed_queries(queries)
+        with connect() as conn:
+            ensure_search_index(conn)
+            issue_lists = [
+                hybrid_search(conn, query_text, vector, language, max(candidate_k, 16))
+                for query_text, vector in zip(queries, vectors)
+            ]
+        return queries, merge_issue_hits(issue_lists, result_k)
+
+    queries = [query]
+    if paraphrase:
+        queries = paraphrase_query(query, int(require_env("PARAPHRASE_COUNT")))
     candidate_k = max(top_k * 2, 8)
     vectors = embed_queries(queries)
     ranked_lists = []
     with connect() as conn:
-        for vector in vectors:
-            ranked_lists.append(search_children(conn, vector, candidate_k))
+        ensure_search_index(conn)
+        for query_text, vector in zip(queries, vectors):
+            ranked_lists.append(
+                hybrid_search(conn, query_text, vector, language, candidate_k)
+            )
     return queries, fuse_hits(ranked_lists, top_k)
 
 
@@ -289,15 +556,21 @@ def print_hits(queries: list[str], hits: list[dict[str, Any]]) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Retrieve constitution chunks from Neon pgvector")
+    parser = argparse.ArgumentParser(description="Hybrid-search constitution chunks in Neon")
     parser.add_argument("query", help="English or Bengali question")
     parser.add_argument("--top-k", type=int, default=int(require_env("RETRIEVE_TOP_K")))
     parser.add_argument("--answer", action="store_true", help="Answer with the local instruct model")
     parser.add_argument("--json", action="store_true", help="Print hits as JSON")
     parser.add_argument("--no-paraphrase", action="store_true", help="Search with the original query only")
+    parser.add_argument("--no-decompose", action="store_true", help="Do not split a case into issues")
     args = parser.parse_args()
 
-    queries, hits = retrieve(args.query, args.top_k, paraphrase=not args.no_paraphrase)
+    queries, hits = retrieve(
+        args.query,
+        args.top_k,
+        paraphrase=not args.no_paraphrase,
+        decompose=not args.no_decompose,
+    )
     if not hits:
         raise SystemExit("no retrieval hits")
     if args.json:
