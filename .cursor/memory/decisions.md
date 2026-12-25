@@ -59,8 +59,10 @@
 ## Retrieval and answering
 
 - Retrieve child chunks from Neon pgvector, then expand to the parent.
+- Paraphrase by extracting extra search phrases, then fuse the hit lists with Reciprocal Rank Fusion.
+- Answers must stay grounded in retrieved excerpts, cite the article, and avoid generic replies.
 - Use a local Ollama instruct model. Current model is `qwen2.5:1.5b-instruct`.
-- `OLLAMA_HOST`, `OLLAMA_MODEL`, and `RETRIEVE_TOP_K` live in `.env`.
+- `OLLAMA_HOST`, `OLLAMA_MODEL`, `RETRIEVE_TOP_K`, and `PARAPHRASE_COUNT` live in `.env`.
 
 ## Verification
 

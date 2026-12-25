@@ -107,9 +107,10 @@ Neon Postgres stores the corpus. `DATABASE_URL` lives in `.env`.
 
 ## Retrieval
 
-- Query embedding uses the same local E5 model and `QUERY_PREFIX`.
-- Search runs over child vectors in Neon, then expands each hit to its parent.
-- Answer generation uses local Ollama model `qwen2.5:1.5b-instruct`.
+- The instruct model extracts extra search phrases from the question. The original query stays first.
+- Each phrase is embedded with the local E5 model and `QUERY_PREFIX`.
+- Child hits from every phrase are fused with Reciprocal Rank Fusion, then expanded to the parent.
+- Answer generation uses local Ollama model `qwen2.5:1.5b-instruct` and must cite the article.
 - `OLLAMA_MODEL` must be an instruct model.
 
 ## Runtime

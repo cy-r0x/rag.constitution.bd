@@ -3,7 +3,7 @@
 ## Not built yet
 
 - README still only contains the project title.
-- The current answer model is a small 1.5B instruct model.
+- The current answer model is a small 1.5B instruct model. It can omit a restriction phrase even when the right article is retrieved first.
 
 ## Source limits
 

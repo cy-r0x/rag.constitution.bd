@@ -63,7 +63,7 @@ Reads chunk JSON, embedding artifacts, and `DATABASE_URL` from `.env`. Creates `
 .venv/bin/python retrieve/retrieve.py "What is the capital of Bangladesh?"
 ```
 
-Embeds the query, searches child vectors in Neon, and prints each hit with its parent article. Add `--answer` to generate a reply with the local instruct model.
+Extracts search phrases, embeds each one, searches child vectors in Neon, fuses the lists, and prints each hit with its parent article. Add `--answer` to generate a cited reply with the local instruct model.
 
 ## Parse walk
 
@@ -99,7 +99,7 @@ The article number lives in `.txt-details`, not `.txt-head`. Part and chapter he
 
 ## Answer flow
 
-`--answer` sends the retrieved child and parent excerpts to the Ollama instruct model named in `OLLAMA_MODEL`.
+`--answer` sends the top retrieved child and parent excerpts to the Ollama instruct model named in `OLLAMA_MODEL`. The reply must name the article, state the rule and its limits, apply it to the question, and end with a source citation.
 
 ## Verification habit
 
