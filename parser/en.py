@@ -32,7 +32,7 @@ PROVISO_LINE_RE = re.compile(
     re.I,
 )
 DEFINITION_RE = re.compile(
-    r"""^\s*(?:\[fn:\d+\]\s*)*\[?\s*[“"]([^”"]+)[”"]\s+(means|includes|has)\b""",
+    r"""^\s*(?:\[fn:\d+\]\s*)*\[?\s*[“"]([^”"]+)[”"]\s*(?:,[^,]*,)?\s*(means|includes|has)\b""",
     re.I,
 )
 OMITTED_MARK_RE = re.compile(
@@ -753,6 +753,12 @@ def validate(doc: dict[str, Any]) -> list[str]:
     terms = [d.get("term") for d in defs if d.get("term")]
     if "administrative unit" not in terms or "disciplined force" not in terms:
         errors.append("Article 152 definitions were not split")
+    elif "session" not in terms or "sitting" not in terms:
+        errors.append("Article 152 definitions session/sitting were not split")
+    elif "session" in (art_152["clauses"][0].get("text") or "") or "sitting" in (
+        art_152["clauses"][0].get("continuation") or ""
+    ):
+        errors.append("Article 152 session/sitting leaked into clause text or continuation")
     else:
         disciplined = next(d for d in defs if d.get("term") == "disciplined force")
         if [s["label"] for s in disciplined.get("subclauses") or []] != ["a", "b", "c"]:

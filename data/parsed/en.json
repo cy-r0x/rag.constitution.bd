@@ -9363,7 +9363,7 @@
       "clauses": [
         {
           "clause_no": "1",
-          "text": "In this Constitution, except where the subject or context otherwise requires – “session”, in relation to Parliament, means the sittings of Parliament commencing when it first meets after the commencement of this Constitution or after a prorogation or dissolution of Parliament and terminating when Parliament is prorogued or dissolved; “sitting”, in relation to Parliament, means a period during which Parliament is sitting continuously without adjournment;",
+          "text": "In this Constitution, except where the subject or context otherwise requires –",
           "subclauses": [],
           "items": [],
           "provisos": [],
@@ -9646,6 +9646,20 @@
               "footnote_ids": []
             },
             {
+              "term": "session",
+              "text": "“session”, in relation to Parliament, means the sittings of Parliament commencing when it first meets after the commencement of this Constitution or after a prorogation or dissolution of Parliament and terminating when Parliament is prorogued or dissolved;",
+              "subclauses": [],
+              "is_omitted": false,
+              "footnote_ids": []
+            },
+            {
+              "term": "sitting",
+              "text": "“sitting”, in relation to Parliament, means a period during which Parliament is sitting continuously without adjournment;",
+              "subclauses": [],
+              "is_omitted": false,
+              "footnote_ids": []
+            },
+            {
               "term": "the Speaker",
               "text": "“the Speaker” means the person for the time being holding the office of Speaker pursuant to article 74;",
               "subclauses": [],
@@ -9699,7 +9713,7 @@
               ]
             }
           ],
-          "continuation": "“session”, in relation to Parliament, means the sittings of Parliament commencing when it first meets after the commencement of this Constitution or after a prorogation or dissolution of Parliament and terminating when Parliament is prorogued or dissolved; “sitting”, in relation to Parliament, means a period during which Parliament is sitting continuously without adjournment;",
+          "continuation": "",
           "footnote_ids": []
         },
         {
@@ -9931,7 +9945,7 @@
     "article_count": 170,
     "omitted_count": 4,
     "clause_count": 277,
-    "definition_count": 42,
+    "definition_count": 44,
     "footnote_count": 106
   }
 }
