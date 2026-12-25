@@ -1,0 +1,68 @@
+# Architecture
+
+RAG corpus for the Constitution of Bangladesh. English parse and chunking exist. Bengali parse, embeddings, retrieval, and answering are not built yet.
+
+## Sources
+
+| Language | Official print page | Raw HTML | Cleaned HTML |
+|---|---|---|---|
+| English | https://bdlaws.minlaw.gov.bd/act-print-367.html | `sources/html/act-print-367.en.html` | `sources/html/cleaned/act-print-367.en.html` |
+| Bengali | https://bdlaws.minlaw.gov.bd/act-print-957.html | `sources/html/act-print-957.bn.html` | `sources/html/cleaned/act-print-957.bn.html` |
+
+The print pages share one skeleton: title, preamble, 13 parts, 14 chapters, 170 article rows. Schedule bodies are not on these pages.
+
+## Pipeline stages
+
+```text
+raw HTML
+  -> scripts/clean_html.py
+  -> cleaned HTML
+  -> parser/{lang}.py
+  -> data/parsed/{lang}.json
+  -> chunker/{lang}.py
+  -> data/chunks/{lang}.json
+  -> embed / index / retrieve   [not built]
+```
+
+English is implemented through chunking. Bengali HTML is saved and cleaned, but there is no `parser/bn.py` or `chunker/bn.py`.
+
+## Code layout
+
+| Path | Role |
+|---|---|
+| `scripts/clean_html.py` | Collapse print-template whitespace. English also strips ZW chars. |
+| `parser/en.py` | Walk cleaned English HTML into a document tree. |
+| `chunker/en.py` | Turn the English tree into parent-child chunks. |
+| `docs/html-patterns.md` | HTML contract for parsing and chunking. |
+| `data/parsed/en.json` | Parsed English constitution. |
+| `data/chunks/en.json` | English parent-child chunks. |
+
+## Parsed English tree
+
+`data/parsed/en.json` holds:
+
+- document title, source URL, footnotes
+- preamble
+- parts and chapters
+- 170 article rows
+
+Each article keeps full `text` plus structure: `intro`, `clauses`, `subclauses`, `items`, `provisos`, `definitions`, `omitted`, `continuation`.
+
+Current English parse stats: 13 parts, 14 chapters, 170 articles, 4 omitted rows, 277 clauses, 49 definitions, 11 omitted stubs, 106 footnotes.
+
+## Chunk model
+
+Parent-child RAG:
+
+- parent = preamble or article, with full context text
+- child = clause, definition, article-level subclause, proviso, intro, continuation, preamble paragraph, or a single body unit
+
+Every chunk carries `chunk_id`, `parent_id`, `role`, `kind`, part/chapter/article metadata, `citation`, `text`, `footnote_ids`, and `is_omitted`. Parents also list `child_ids`.
+
+Current English chunk stats: 171 parents, 472 children, 643 chunks, 277 clause children, 49 definition children, 48 article-level subclause children.
+
+## Runtime
+
+Use the project venv: `.venv/bin/python`. System pip is blocked by PEP 668.
+
+Git remote: `git@github-cyrox:cy-r0x/rag.constitution.bd.git`.

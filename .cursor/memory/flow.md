@@ -1,0 +1,74 @@
+# Flow
+
+## Current English flow
+
+1. Keep the official print HTML in `sources/html/`.
+2. Clean it:
+
+```bash
+.venv/bin/python scripts/clean_html.py
+```
+
+3. Parse English:
+
+```bash
+.venv/bin/python parser/en.py
+```
+
+Reads `sources/html/cleaned/act-print-367.en.html`. Writes `data/parsed/en.json`. Exits non-zero if validation fails.
+
+4. Chunk English:
+
+```bash
+.venv/bin/python chunker/en.py
+```
+
+Reads `data/parsed/en.json`. Writes `data/chunks/en.json`. Exits non-zero if validation fails.
+
+## Parse walk
+
+From `docs/html-patterns.md`:
+
+```text
+title
+preamble
+for each .row.lineremoves:
+    if .act-part-group: start/replace current part
+    if .act-chapter-group: start/replace current chapter
+    read .txt-head as title
+    read .txt-details as body
+    extract footnotes
+    extract article number from body, or from omitted markers
+    split body into clauses / sub-clauses / provisos / definitions
+footnotes list
+```
+
+The article number lives in `.txt-details`, not `.txt-head`. Part and chapter headers carry forward until the next header.
+
+## Chunk walk
+
+1. Emit a preamble parent, then invocation and paragraph children.
+2. For each article row, emit one parent with citation, title, and full article text.
+3. Emit children:
+   - clauses, with nested subclauses, items, provisos, omitted stubs, and continuation kept in the clause text
+   - definitions as separate children, including Article 152 and inline definitions in 58, 73A, 81, 95, and 102
+   - article-level subclauses when the article has no numbered clauses
+   - article-level provisos
+   - intro / continuation children when those units exist beside children
+   - one body child when the article has no smaller units
+
+## Later flow
+
+Not built yet:
+
+1. Bengali parser and chunker, same parent-child contract.
+2. Embed child chunks.
+3. Retrieve children, then expand to the parent article or preamble.
+4. Answer with citation metadata.
+
+## Verification habit
+
+A flattened text match is not enough. After parse or chunk changes, check both:
+
+- legal text against the cleaned and raw HTML
+- structure: clauses, definitions, omitted stubs, continuations, parent-child links
