@@ -17,11 +17,16 @@ SOURCES = (
     "act-print-957.bn.html",
 )
 
-SPACE_RE = re.compile(r"[ \t\r\f\v\u00a0\u200b\u200c\u200d]+")
+SPACE_RE = re.compile(r"[ \t\r\f\v\u00a0]+")
+ZW_RE = re.compile(r"[\u200b\u200c\u200d]+")
 
 
-def normalize_text(value: str) -> str:
+def normalize_text(value: str, strip_zw: bool = False) -> str:
     value = value.replace("\xa0", " ")
+    if strip_zw:
+        value = ZW_RE.sub("", value)
+    else:
+        value = re.sub(r"[\u200b\u200c\u200d]+", " ", value)
     value = SPACE_RE.sub(" ", value)
     return value
 
@@ -36,7 +41,7 @@ def is_spacer(tag: Tag) -> bool:
     return False
 
 
-def clean_tree(soup: BeautifulSoup) -> None:
+def clean_tree(soup: BeautifulSoup, strip_zw: bool = False) -> None:
     for junk in soup.select("style, link, script, .no-print, #printh, .copy-right"):
         junk.decompose()
 
@@ -47,7 +52,7 @@ def clean_tree(soup: BeautifulSoup) -> None:
     for node in list(soup.find_all(string=True)):
         if not isinstance(node, NavigableString):
             continue
-        cleaned = normalize_text(str(node))
+        cleaned = normalize_text(str(node), strip_zw=strip_zw)
         if cleaned.strip() == "":
             node.replace_with(NavigableString("\n" if "\n" in str(node) else " "))
         else:
@@ -69,7 +74,7 @@ def serialize(soup: BeautifulSoup) -> str:
 
 def clean_file(src: Path, dest: Path) -> None:
     soup = BeautifulSoup(src.read_text(encoding="utf-8", errors="replace"), "lxml")
-    clean_tree(soup)
+    clean_tree(soup, strip_zw=src.name.endswith(".en.html"))
     dest.write_text(serialize(soup), encoding="utf-8")
 
 

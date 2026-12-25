@@ -1,7 +1,7 @@
 {
   "doc_id": "bd-constitution-en",
   "language": "en",
-  "title": "The Constitution of the People ’s Republic of Bangladesh",
+  "title": "The Constitution of the People’s Republic of Bangladesh",
   "source_url": "https://bdlaws.minlaw.gov.bd/act-print-367.html",
   "source_file": "sources/html/cleaned/act-print-367.en.html",
   "preamble": {
@@ -434,6 +434,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -460,6 +461,7 @@
           "text": "the territories which immediately before the Proclamation of Independence on the 26th day of March, 1971 constituted East Pakistan [fn:4] [and the territories referred to as included territories in the Constitution (Third Amendment) Act, 1974, but excluding the territories referred to as excluded territories in that Act; and]",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": [
             "4"
           ]
@@ -469,12 +471,14 @@
           "text": "such other territories as may become included in Bangladesh.",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         }
       ],
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "4"
       ],
@@ -503,6 +507,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "5"
       ],
@@ -531,6 +536,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "6"
       ],
@@ -562,6 +568,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -572,6 +579,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -582,6 +590,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -592,6 +601,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -600,6 +610,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -624,6 +635,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "7"
       ],
@@ -655,6 +667,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": [
             "8"
@@ -667,6 +680,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -675,6 +689,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "8"
       ],
@@ -706,6 +721,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -716,6 +732,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -724,6 +741,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "9"
       ],
@@ -755,6 +773,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -765,6 +784,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -773,6 +793,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -795,13 +816,14 @@
       "clauses": [
         {
           "clause_no": "1",
-          "text": "If any person, by show of force or use of force or by any other un-constitutional means- his such act shall be sedition and such person shall be guilty of sedition.",
+          "text": "If any person, by show of force or use of force or by any other un-constitutional means-",
           "subclauses": [
             {
               "label": "a",
               "text": "abrogates, repeals or suspends or attempts or conspires to abrogate, repeal or suspend this Constitution or any of its article ; or",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -809,24 +831,27 @@
               "text": "subverts or attempts or conspires to subvert the confidence, belief or reliance of the citizens to this Constitution or any of its article,",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "his such act shall be sedition and such person shall be guilty of sedition.",
           "footnote_ids": []
         },
         {
           "clause_no": "2",
-          "text": "If any person- his such act shall also be the same offence.",
+          "text": "If any person-",
           "subclauses": [
             {
               "label": "a",
               "text": "abets or instigates any act mentioned in clause (1) ; or",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -834,12 +859,14 @@
               "text": "approves, condones, supports or ratifies such act,",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "his such act shall also be the same offence.",
           "footnote_ids": []
         },
@@ -850,6 +877,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -858,6 +886,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "10"
       ],
@@ -886,6 +915,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -913,6 +943,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -923,6 +954,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -931,6 +963,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "11"
       ],
@@ -959,6 +992,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "12"
       ],
@@ -987,6 +1021,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "13"
       ],
@@ -1015,6 +1050,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "14",
         "15"
@@ -1047,6 +1083,7 @@
           "text": "communalism in all its forms ;",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         },
         {
@@ -1054,6 +1091,7 @@
           "text": "the granting by the State of political status in favour of any religion ;",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         },
         {
@@ -1061,6 +1099,7 @@
           "text": "the abuse of religion for political purposes ;",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         },
         {
@@ -1068,12 +1107,14 @@
           "text": "any discrimination against, or persecution of, persons practicing a particular religion.]",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         }
       ],
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "16"
       ],
@@ -1104,6 +1145,7 @@
           "text": "state ownership, that is ownership by the State on behalf of the people through the creation of an efficient and dynamic nationalised public sector embracing the key sectors of the economy;",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         },
         {
@@ -1111,6 +1153,7 @@
           "text": "co operative ownership, that is ownership by co operatives on behalf of their members within such limits as may be prescribed by law; and",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         },
         {
@@ -1118,12 +1161,14 @@
           "text": "private ownership, that is ownership by individuals within such limits as may be prescribed by law.",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         }
       ],
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -1148,6 +1193,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -1174,6 +1220,7 @@
           "text": "the provision of the basic necessities of life, including food, clothing, shelter, education and medical care;",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         },
         {
@@ -1181,6 +1228,7 @@
           "text": "the right to work, that is the right to guaranteed employment at a reasonable wage having regard to the quantity and quality of work;",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         },
         {
@@ -1188,6 +1236,7 @@
           "text": "the right to reasonable rest, recreation and leisure; and",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         },
         {
@@ -1195,12 +1244,14 @@
           "text": "the right to social security, that is to say, to public assistance in cases of undeserved want arising from unemployment, illness or disablement, or suffered by widows or orphans or in old age, or in other such cases.",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         }
       ],
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -1225,6 +1276,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -1251,6 +1303,7 @@
           "text": "establishing a uniform, mass oriented and universal system of education and extending free and compulsory education to all children to such stage as may be determined by law;",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         },
         {
@@ -1258,6 +1311,7 @@
           "text": "relating education to the needs of society and producing properly trained and motivated citizens to serve those needs;",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         },
         {
@@ -1265,12 +1319,14 @@
           "text": "removing illiteracy within such time as may be determined by law.",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         }
       ],
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -1298,6 +1354,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -1308,6 +1365,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -1316,6 +1374,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -1340,6 +1399,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "17"
       ],
@@ -1371,6 +1431,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -1381,6 +1442,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -1391,6 +1453,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -1399,6 +1462,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "18"
       ],
@@ -1430,6 +1494,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -1440,6 +1505,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -1448,6 +1514,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -1475,6 +1542,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -1485,6 +1553,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -1493,6 +1562,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -1517,6 +1587,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -1541,6 +1612,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -1565,6 +1637,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "19"
       ],
@@ -1593,6 +1666,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -1619,6 +1693,7 @@
           "text": "strive for the renunciation of the use of force in international relations and for general and complete disarmament;",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         },
         {
@@ -1626,21 +1701,30 @@
           "text": "uphold the right of every people freely to determine and build up its own social, economic and political system by ways and means of its own free choice; and",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         },
         {
           "label": "c",
-          "text": "support oppressed peoples throughout the world waging a just struggle against imperialism, colonialism or racialism. [fn:21] [***]",
+          "text": "support oppressed peoples throughout the world waging a just struggle against imperialism, colonialism or racialism.",
           "items": [],
           "provisos": [],
-          "footnote_ids": [
-            "21"
-          ]
+          "omitted": [
+            {
+              "text": "[fn:21] [***]",
+              "is_omitted": true,
+              "footnote_ids": [
+                "21"
+              ]
+            }
+          ],
+          "footnote_ids": []
         }
       ],
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "20",
         "21"
@@ -1674,6 +1758,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -1684,6 +1769,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -1694,6 +1780,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -1702,6 +1789,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "22"
       ],
@@ -1730,6 +1818,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -1757,6 +1846,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -1767,6 +1857,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -1777,6 +1868,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -1787,6 +1879,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -1795,6 +1888,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -1822,6 +1916,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -1832,6 +1927,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -1844,6 +1940,7 @@
               "text": "making special provision in favour of any backward section of citizens for the purpose of securing their adequate representation in the service of the Republic;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -1851,6 +1948,7 @@
               "text": "giving effect to any law which makes provision for reserving appointments relating to any religious or denominational institution to persons of that religion or denomination;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -1858,12 +1956,14 @@
               "text": "reserving for members of one sex any class of employment or office on the ground that it is considered by its nature to be unsuited to members of the opposite sex.",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -1872,6 +1972,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -1896,6 +1997,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "23"
       ],
@@ -1924,6 +2026,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -1948,6 +2051,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -1975,6 +2079,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -1985,6 +2090,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -1997,6 +2103,7 @@
               "text": "who for the time being is an enemy alien; or",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -2004,12 +2111,14 @@
               "text": "who is arrested or detained under any law providing for preventive detention.",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -2020,6 +2129,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -2034,10 +2144,12 @@
               "subclauses": [],
               "items": [],
               "continuation": "",
+              "is_omitted": false,
               "footnote_ids": []
             }
           ],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -2048,6 +2160,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -2056,6 +2169,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "24"
       ],
@@ -2087,6 +2201,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -2099,6 +2214,7 @@
               "text": "by persons undergoing lawful punishment for a criminal offence; or",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -2106,12 +2222,14 @@
               "text": "required by any law for public purposes.",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -2120,6 +2238,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -2147,6 +2266,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -2157,6 +2277,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -2167,6 +2288,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -2177,6 +2299,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -2187,6 +2310,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -2197,6 +2321,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -2205,6 +2330,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -2229,6 +2355,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -2253,6 +2380,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -2284,6 +2412,7 @@
               "text": "it is formed for the purposes of destroying the religious, social and communal harmony among the citizens ;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -2291,6 +2420,7 @@
               "text": "it is formed for the purposes of creating discrimination among the citizens, on the ground of religion, race, caste, sex, place of birth or language ;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -2298,6 +2428,7 @@
               "text": "it is formed for the purposes of organizing terrorist acts or militant activities against the State or the citizens or any other country ;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -2305,15 +2436,18 @@
               "text": "its formation and objects are inconsistent with the Constitution.]",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "continuation": "",
+          "is_omitted": false,
           "footnote_ids": []
         }
       ],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "25"
       ],
@@ -2345,18 +2479,20 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
         {
           "clause_no": "2",
-          "text": "Subject to any reasonable restrictions imposed by law in the interests of the security of the State, friendly relations with foreign states, public order, decency or morality, or in relation to contempt of court, defamation or incitement to an offence– are guaranteed.",
+          "text": "Subject to any reasonable restrictions imposed by law in the interests of the security of the State, friendly relations with foreign states, public order, decency or morality, or in relation to contempt of court, defamation or incitement to an offence–",
           "subclauses": [
             {
               "label": "a",
               "text": "the right of every citizen to freedom of speech and expression; and",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -2364,12 +2500,14 @@
               "text": "freedom of the press,",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "are guaranteed.",
           "footnote_ids": []
         }
@@ -2378,6 +2516,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -2402,6 +2541,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -2431,6 +2571,7 @@
               "text": "every citizen has the right to profess, practise or propagate any religion;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -2438,12 +2579,14 @@
               "text": "every religious community or denomination has the right to establish, maintain and manage its religious institutions.",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -2454,6 +2597,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -2462,6 +2606,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -2489,6 +2634,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -2499,6 +2645,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -2507,6 +2654,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "26"
       ],
@@ -2537,6 +2685,7 @@
           "text": "to be secured in his home against entry, search and seizure; and",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         },
         {
@@ -2544,12 +2693,14 @@
           "text": "to the privacy of his correspondence and other means of communication.",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         }
       ],
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -2577,6 +2728,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -2587,6 +2739,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -2595,6 +2748,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "27"
       ],
@@ -2623,6 +2777,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -2647,6 +2802,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -2669,13 +2825,14 @@
       "clauses": [
         {
           "clause_no": "1",
-          "text": "No law providing for any of the following matters shall be deemed to be void on the ground that it is inconsistent with, or takes away or abridges, any of the rights guaranteed by this Part – if Parliament in such law (including, in the case of existing law, by amendment) expressly declares that such provision is made to give effect to any of the fundamental principles of state policy set out in Part II of this Constitution.",
+          "text": "No law providing for any of the following matters shall be deemed to be void on the ground that it is inconsistent with, or takes away or abridges, any of the rights guaranteed by this Part –",
           "subclauses": [
             {
               "label": "a",
               "text": "the compulsory acquisition, nationalisation or requisition of any property, or the control or management thereof whether temporarily or permanently;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -2683,6 +2840,7 @@
               "text": "the compulsory amalgamation of bodies carrying on commercial or other undertakings;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -2690,6 +2848,7 @@
               "text": "the extinction, modification, restriction or regulation of rights of directors, managers, agents and officers of any such bodies, or of the voting rights of persons owning shares or stock (in whatever form) therein;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -2697,6 +2856,7 @@
               "text": "the extinction, modification, restriction or regulation of rights to search for or win minerals or mineral oil;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -2704,6 +2864,7 @@
               "text": "the carrying on by the Government or by a corporation owned, controlled or managed by the Government, of any trade, business, industry or service to the exclusion, complete or partial, of other persons ; or",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -2711,12 +2872,14 @@
               "text": "the extinction, modification, restriction or regulation of any right to property, any right in respect of profession, occupation, trade or business or the rights of employers or employees in any statutory public authority or in any commercial or industrial undertaking ;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "if Parliament in such law (including, in the case of existing law, by amendment) expressly declares that such provision is made to give effect to any of the fundamental principles of state policy set out in Part II of this Constitution.",
           "footnote_ids": []
         },
@@ -2731,12 +2894,14 @@
               "subclauses": [],
               "items": [],
               "continuation": "",
+              "is_omitted": false,
               "footnote_ids": [
                 "28"
               ]
             }
           ],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -2747,6 +2912,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": [
             "30"
@@ -2757,6 +2923,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "28",
         "29",
@@ -2792,6 +2959,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -2802,6 +2970,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -2810,6 +2979,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "31"
       ],
@@ -2841,6 +3011,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -2851,6 +3022,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -2865,10 +3037,12 @@
               "subclauses": [],
               "items": [],
               "continuation": "",
+              "is_omitted": false,
               "footnote_ids": []
             }
           ],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -2881,6 +3055,7 @@
               "text": "is less than thirty five years of age; or",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -2888,6 +3063,7 @@
               "text": "is not qualified for election as a member of Parliament; or",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -2895,12 +3071,14 @@
               "text": "has been removed from the office of President by impeachment under this Constitution.",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -2911,6 +3089,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -2919,6 +3098,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -2943,6 +3123,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -2974,10 +3155,12 @@
               "subclauses": [],
               "items": [],
               "continuation": "",
+              "is_omitted": false,
               "footnote_ids": []
             }
           ],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -2988,6 +3171,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -2998,6 +3182,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -3008,6 +3193,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -3016,6 +3202,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -3043,6 +3230,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -3053,6 +3241,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -3061,6 +3250,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -3088,6 +3278,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -3098,6 +3289,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -3108,6 +3300,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -3118,6 +3311,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -3128,6 +3322,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -3136,6 +3331,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -3163,6 +3359,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -3173,6 +3370,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -3183,6 +3381,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -3193,6 +3392,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -3203,6 +3403,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -3213,6 +3414,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -3223,6 +3425,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -3231,6 +3434,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -3255,6 +3459,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -3282,6 +3487,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -3292,6 +3498,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -3302,6 +3509,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -3312,6 +3520,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -3322,6 +3531,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -3332,6 +3542,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -3340,6 +3551,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -3367,6 +3579,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -3381,10 +3594,12 @@
               "subclauses": [],
               "items": [],
               "continuation": "",
+              "is_omitted": false,
               "footnote_ids": []
             }
           ],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -3395,6 +3610,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -3405,6 +3621,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -3413,6 +3630,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -3442,6 +3660,7 @@
               "text": "if he resigns from office at any time by placing his resignation in the hands of the President; or",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -3449,12 +3668,14 @@
               "text": "if he ceases to be a member of Parliament.",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -3465,6 +3686,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -3475,6 +3697,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -3483,6 +3706,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -3500,13 +3724,22 @@
       "article_title": "[OMITTED]",
       "citation": "Article 58A",
       "text": "[fn:33] [***]",
-      "intro": "[fn:33] [***]",
+      "intro": "",
       "continuation": "",
       "clauses": [],
       "subclauses": [],
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [
+        {
+          "text": "[fn:33] [***]",
+          "is_omitted": true,
+          "footnote_ids": [
+            "33"
+          ]
+        }
+      ],
       "footnote_ids": [
         "33"
       ],
@@ -3540,6 +3773,7 @@
               "text": "if he resigns from office by placing his resignation in the hands of the Prime Minister for submission to the President;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -3547,6 +3781,7 @@
               "text": "if he ceases to be a member of Parliament, but this shall not be applicable to a Minister chosen under the proviso to article 56(2);",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -3554,6 +3789,7 @@
               "text": "if the President, pursuant to the provisions of clause (2), so directs; or",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -3561,12 +3797,14 @@
               "text": "as provided in clause (4).",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -3577,6 +3815,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -3587,6 +3826,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -3597,16 +3837,26 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
         {
           "clause_no": "5",
-          "text": "In this article “Minister” includes Minister of State and Deputy Minister.",
+          "text": "In this article",
           "subclauses": [],
           "items": [],
           "provisos": [],
-          "definitions": [],
+          "definitions": [
+            {
+              "term": "Minister",
+              "text": "“Minister” includes Minister of State and Deputy Minister.",
+              "subclauses": [],
+              "is_omitted": false,
+              "footnote_ids": []
+            }
+          ],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -3615,6 +3865,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -3639,6 +3890,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": true,
@@ -3666,6 +3918,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -3678,6 +3931,7 @@
               "text": "administration and the work of public officers;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -3685,6 +3939,7 @@
               "text": "the maintenance of public order;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -3692,12 +3947,14 @@
               "text": "the preparation and implementation of plans relating to public services and economic development.",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -3706,6 +3963,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -3730,6 +3988,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -3754,6 +4013,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "34"
       ],
@@ -3787,6 +4047,7 @@
               "text": "the raising and maintaining of the defence services of Bangladesh and of their reserves;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -3794,6 +4055,7 @@
               "text": "the grant of commissions therein;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -3801,6 +4063,7 @@
               "text": "the appointment of chiefs of staff of the defence services, and their salaries and allowances ; and",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -3808,12 +4071,14 @@
               "text": "the discipline and other matters relating to those services and reserves.",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -3824,6 +4089,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -3832,6 +4098,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -3854,21 +4121,29 @@
       "clauses": [
         {
           "clause_no": "1",
-          "text": "War shall not be declared and the Republic shall not participate in any war except with the assent of Parliament. [fn:35] [* * *]",
+          "text": "War shall not be declared and the Republic shall not participate in any war except with the assent of Parliament.",
           "subclauses": [],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [
+            {
+              "text": "[fn:35] [* * *]",
+              "is_omitted": true,
+              "footnote_ids": [
+                "35"
+              ]
+            }
+          ],
           "continuation": "",
-          "footnote_ids": [
-            "35"
-          ]
+          "footnote_ids": []
         }
       ],
       "subclauses": [],
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "35"
       ],
@@ -3900,6 +4175,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -3910,6 +4186,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -3920,6 +4197,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -3930,6 +4208,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -3938,6 +4217,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -3969,10 +4249,12 @@
               "subclauses": [],
               "items": [],
               "continuation": "",
+              "is_omitted": false,
               "footnote_ids": []
             }
           ],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -3983,6 +4265,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -3997,10 +4280,12 @@
               "subclauses": [],
               "items": [],
               "continuation": "",
+              "is_omitted": false,
               "footnote_ids": []
             }
           ],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -4011,6 +4296,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -4021,6 +4307,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -4029,6 +4316,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "36",
         "37"
@@ -4062,6 +4350,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -4074,6 +4363,7 @@
               "text": "is declared by a competent court to be of unsound mind;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -4081,6 +4371,7 @@
               "text": "is an undischarged insolvent;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -4088,22 +4379,31 @@
               "text": "acquires the citizenship of, or affirms or acknowledges allegiance to, a foreign state;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
               "label": "d",
-              "text": "has been, on conviction for a criminal offence involving moral turpitude, sentenced to imprisonment for a term of not less than two years, unless a period of five years has elapsed since his release; [fn:38] [* * *]",
+              "text": "has been, on conviction for a criminal offence involving moral turpitude, sentenced to imprisonment for a term of not less than two years, unless a period of five years has elapsed since his release;",
               "items": [],
               "provisos": [],
-              "footnote_ids": [
-                "38"
-              ]
+              "omitted": [
+                {
+                  "text": "[fn:38] [* * *]",
+                  "is_omitted": true,
+                  "footnote_ids": [
+                    "38"
+                  ]
+                }
+              ],
+              "footnote_ids": []
             },
             {
               "label": "e",
               "text": "has been convicted of any offence under the Bangladesh Collaborators (Special Tribunals) Order, 1972 ;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -4111,6 +4411,7 @@
               "text": "holds any office of profit in the service of the Republic other than an office which is declared by law not to be disqualified its holder ; or]",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -4118,18 +4419,20 @@
               "text": "is disqualified for such election by or under any law.",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
         {
           "clause_no": "2A",
-          "text": "Notwithstanding anything contained in sub-clause (c) of clause (2) of this article, if any person being a citizen of Bangladesh by birth acquires the citizenship of a foreign State and thereafter such person- for the purposes of this article, he shall not be deemed to acquire the citizenship of a foreign State.]",
+          "text": "Notwithstanding anything contained in sub-clause (c) of clause (2) of this article, if any person being a citizen of Bangladesh by birth acquires the citizenship of a foreign State and thereafter such person-",
           "subclauses": [],
           "items": [
             {
@@ -4145,6 +4448,7 @@
           ],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "for the purposes of this article, he shall not be deemed to acquire the citizenship of a foreign State.]",
           "footnote_ids": []
         },
@@ -4155,6 +4459,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -4165,6 +4470,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -4175,6 +4481,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -4183,6 +4490,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "38",
         "39",
@@ -4227,9 +4535,11 @@
                   "subclauses": [],
                   "items": [],
                   "continuation": "",
+                  "is_omitted": false,
                   "footnote_ids": []
                 }
               ],
+              "omitted": [],
               "footnote_ids": [
                 "42"
               ]
@@ -4239,6 +4549,7 @@
               "text": "if he is absent from Parliament, without the leave of Parliament, for ninety consecutive sitting days;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -4246,6 +4557,7 @@
               "text": "upon a dissolution of Parliament;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -4253,6 +4565,7 @@
               "text": "if he has incurred a disqualification under clause (2) of article 66; or",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -4260,12 +4573,14 @@
               "text": "in the circumstances specified in article 70.",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -4276,6 +4591,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -4284,6 +4600,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "42"
       ],
@@ -4312,6 +4629,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "43"
       ],
@@ -4340,6 +4658,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -4357,7 +4676,7 @@
       "article_title": "Vacation of seat on resignation or voting against political party",
       "citation": "Article 70",
       "text": "[fn:44] [70. A person elected as a member of Parliament at an election at which he was nominated as a candidate by a political party shall vacate his seat if he – (a) resigns from that party ; or (b) votes in Parliament against that party ; but shall not thereby be disqualified for subsequent election as a member of Parliament.]",
-      "intro": "A person elected as a member of Parliament at an election at which he was nominated as a candidate by a political party shall vacate his seat if he – but shall not thereby be disqualified for subsequent election as a member of Parliament.]",
+      "intro": "A person elected as a member of Parliament at an election at which he was nominated as a candidate by a political party shall vacate his seat if he –",
       "continuation": "but shall not thereby be disqualified for subsequent election as a member of Parliament.]",
       "clauses": [],
       "subclauses": [
@@ -4366,6 +4685,7 @@
           "text": "resigns from that party ; or",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         },
         {
@@ -4373,12 +4693,14 @@
           "text": "votes in Parliament against that party ;",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         }
       ],
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "44"
       ],
@@ -4410,6 +4732,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -4422,6 +4745,7 @@
               "text": "within thirty days after his last election the person elected shall deliver to the Chief Election Commissioner a signed declaration specifying the constituency which he wishes to represent, and the seats of the other constituencies for which he was elected shall thereupon fall vacant;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -4429,6 +4753,7 @@
               "text": "if the person elected fails to comply with sub clause (a) all the seats for which he was elected shall fall vacant; and",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -4436,12 +4761,14 @@
               "text": "the person elected shall not make or subscribe the oath or affirmation of a member of Parliament until the foregoing provisions of this clause, so far as applicable, have been complied with.",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -4450,6 +4777,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -4481,6 +4809,7 @@
               "subclauses": [],
               "items": [],
               "continuation": "",
+              "is_omitted": false,
               "footnote_ids": [
                 "45",
                 "46"
@@ -4491,10 +4820,12 @@
               "subclauses": [],
               "items": [],
               "continuation": "",
+              "is_omitted": false,
               "footnote_ids": []
             }
           ],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -4505,6 +4836,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -4519,24 +4851,33 @@
               "subclauses": [],
               "items": [],
               "continuation": "",
+              "is_omitted": false,
               "footnote_ids": []
             }
           ],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
         {
           "clause_no": "4",
-          "text": "If after a dissolution and before the holding of the next general election of members of Parliament the President is satisfied that owing to the existence of a state of war in which the Republic is engaged it is necessary to recall Parliament, the President shall summon the Parliament that has been dissolved to meet. [fn:47] [* * *]",
+          "text": "If after a dissolution and before the holding of the next general election of members of Parliament the President is satisfied that owing to the existence of a state of war in which the Republic is engaged it is necessary to recall Parliament, the President shall summon the Parliament that has been dissolved to meet.",
           "subclauses": [],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [
+            {
+              "text": "[fn:47] [* * *]",
+              "is_omitted": true,
+              "footnote_ids": [
+                "47"
+              ]
+            }
+          ],
           "continuation": "",
-          "footnote_ids": [
-            "47"
-          ]
+          "footnote_ids": []
         },
         {
           "clause_no": "5",
@@ -4545,6 +4886,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -4553,6 +4895,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "45",
         "46",
@@ -4588,6 +4931,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -4598,6 +4942,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -4608,6 +4953,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -4616,6 +4962,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -4643,6 +4990,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": [
             "49"
@@ -4650,21 +4998,31 @@
         },
         {
           "clause_no": "2",
-          "text": "In this article, “Minister” includes a Prime Minister, [fn:50] [* * *], Minister of State and Deputy Minister.]",
+          "text": "In this article,",
           "subclauses": [],
           "items": [],
           "provisos": [],
-          "definitions": [],
+          "definitions": [
+            {
+              "term": "Minister",
+              "text": "“Minister” includes a Prime Minister, [fn:50] [* * *], Minister of State and Deputy Minister.]",
+              "subclauses": [],
+              "is_omitted": false,
+              "footnote_ids": [
+                "50"
+              ]
+            }
+          ],
+          "omitted": [],
           "continuation": "",
-          "footnote_ids": [
-            "50"
-          ]
+          "footnote_ids": []
         }
       ],
       "subclauses": [],
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "48",
         "49",
@@ -4700,6 +5058,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -4712,6 +5071,7 @@
               "text": "if he ceases to be a member of Parliament;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -4719,6 +5079,7 @@
               "text": "it he becomes a Minister;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -4726,6 +5087,7 @@
               "text": "if Parliament passes a resolution (after not less than fourteen days' notice has been given of the intention to move the resolution) supported by the votes of a majority of all the members thereof, requiring his removal from office;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -4733,6 +5095,7 @@
               "text": "it he resigns his office by writing under his hand delivered to the President;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -4740,6 +5103,7 @@
               "text": "if after a general election another member enters upon that office; or",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -4747,12 +5111,14 @@
               "text": "in the case of the Deputy Speaker, if he enters upon the office of Speaker.",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -4763,6 +5129,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": [
             "51"
@@ -4775,6 +5142,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -4785,6 +5153,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -4795,6 +5164,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -4803,6 +5173,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "51"
       ],
@@ -4836,6 +5207,7 @@
               "text": "the procedure of Parliament shall be regulated by rules of procedure made by it, and until such rules are made shall be regulated by rules of procedure made by the President;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -4843,6 +5215,7 @@
               "text": "a decision in Parliament shall be taken by a majority of the votes of the members present and voting, but the person presiding shall not vote except when there is an equality of votes, in which case he shall exercise a casting vote;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -4850,12 +5223,14 @@
               "text": "no proceeding in Parliament shall be invalid by reason only that there is a vacancy in the membership thereof or that a person who was not entitled to do so was present at, or voted or otherwise participated in, the proceeding.",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -4866,6 +5241,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -4874,6 +5250,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -4903,6 +5280,7 @@
               "text": "a public accounts committee;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -4910,6 +5288,7 @@
               "text": "committee of privileges; and",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -4917,12 +5296,14 @@
               "text": "such other standing committees as the rules of procedure of Parliament require.",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": [
             "52"
@@ -4937,6 +5318,7 @@
               "text": "examine draft Bills and other legislative proposals;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -4944,6 +5326,7 @@
               "text": "review the enforcement of laws and propose measures for such enforcement;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -4951,6 +5334,7 @@
               "text": "in relation to any matter referred to it by Parliament as a matter of public importance, investigate or inquire into the activities or administration of a Ministry and may require it to furnish, through an authorised representative, relevant information and to answer questions, orally or in writing;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -4958,12 +5342,14 @@
               "text": "perform any other function assigned to it by Parliament.",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -4976,6 +5362,7 @@
               "text": "enforcing the attendance of witnesses and examining them on oath, affirmation or otherwise;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -4983,12 +5370,14 @@
               "text": "compelling the production of documents.",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -4997,6 +5386,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "52"
       ],
@@ -5028,6 +5418,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -5038,6 +5429,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -5048,6 +5440,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -5056,6 +5449,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -5083,6 +5477,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -5093,6 +5488,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -5103,6 +5499,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -5113,6 +5510,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -5123,6 +5521,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -5131,6 +5530,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -5158,6 +5558,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -5168,6 +5569,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -5178,6 +5580,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -5186,6 +5589,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -5213,6 +5617,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -5223,6 +5628,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -5233,6 +5639,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -5243,6 +5650,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": [
             "54"
@@ -5255,6 +5663,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -5263,6 +5672,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "53",
         "54"
@@ -5291,54 +5701,69 @@
       "clauses": [
         {
           "clause_no": "1",
-          "text": "In this Part “Money Bill” means a Bill containing only provisions dealing with all or any of the following matters –",
-          "subclauses": [
+          "text": "In this Part",
+          "subclauses": [],
+          "items": [],
+          "provisos": [],
+          "definitions": [
             {
-              "label": "a",
-              "text": "the imposition, regulation, alteration, remission or repeal of any tax;",
-              "items": [],
-              "provisos": [],
-              "footnote_ids": []
-            },
-            {
-              "label": "b",
-              "text": "the borrowing of money or the giving of any guarantee by the Government, or the amendment of any law relating to the financial obligations of the Government;",
-              "items": [],
-              "provisos": [],
-              "footnote_ids": []
-            },
-            {
-              "label": "c",
-              "text": "the custody of the Consolidated Fund, the payment of money into, or the issue or appropriation of moneys from, that Fund;",
-              "items": [],
-              "provisos": [],
-              "footnote_ids": []
-            },
-            {
-              "label": "d",
-              "text": "the imposition of a charge upon the Consolidated Fund or the alteration or abolition of any such charge;",
-              "items": [],
-              "provisos": [],
-              "footnote_ids": []
-            },
-            {
-              "label": "e",
-              "text": "the receipt of moneys on account of the Consolidated Fund or the Public Account of the Republic, or the custody or issue of such moneys, or the audit of the accounts of the Government;",
-              "items": [],
-              "provisos": [],
-              "footnote_ids": []
-            },
-            {
-              "label": "f",
-              "text": "any subordinate matter incidental to any of the matters specified in the foregoing sub clauses.",
-              "items": [],
-              "provisos": [],
+              "term": "Money Bill",
+              "text": "“Money Bill” means a Bill containing only provisions dealing with all or any of the following matters –",
+              "subclauses": [
+                {
+                  "label": "a",
+                  "text": "the imposition, regulation, alteration, remission or repeal of any tax;",
+                  "items": [],
+                  "provisos": [],
+                  "omitted": [],
+                  "footnote_ids": []
+                },
+                {
+                  "label": "b",
+                  "text": "the borrowing of money or the giving of any guarantee by the Government, or the amendment of any law relating to the financial obligations of the Government;",
+                  "items": [],
+                  "provisos": [],
+                  "omitted": [],
+                  "footnote_ids": []
+                },
+                {
+                  "label": "c",
+                  "text": "the custody of the Consolidated Fund, the payment of money into, or the issue or appropriation of moneys from, that Fund;",
+                  "items": [],
+                  "provisos": [],
+                  "omitted": [],
+                  "footnote_ids": []
+                },
+                {
+                  "label": "d",
+                  "text": "the imposition of a charge upon the Consolidated Fund or the alteration or abolition of any such charge;",
+                  "items": [],
+                  "provisos": [],
+                  "omitted": [],
+                  "footnote_ids": []
+                },
+                {
+                  "label": "e",
+                  "text": "the receipt of moneys on account of the Consolidated Fund or the Public Account of the Republic, or the custody or issue of such moneys, or the audit of the accounts of the Government;",
+                  "items": [],
+                  "provisos": [],
+                  "omitted": [],
+                  "footnote_ids": []
+                },
+                {
+                  "label": "f",
+                  "text": "any subordinate matter incidental to any of the matters specified in the foregoing sub clauses.",
+                  "items": [],
+                  "provisos": [],
+                  "omitted": [],
+                  "footnote_ids": []
+                }
+              ],
+              "is_omitted": false,
               "footnote_ids": []
             }
           ],
-          "items": [],
-          "provisos": [],
-          "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -5349,6 +5774,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -5359,6 +5785,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -5367,6 +5794,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -5395,12 +5823,14 @@
           "subclauses": [],
           "items": [],
           "continuation": "",
+          "is_omitted": false,
           "footnote_ids": [
             "55"
           ]
         }
       ],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "55"
       ],
@@ -5429,6 +5859,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -5456,6 +5887,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -5466,6 +5898,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -5474,6 +5907,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -5498,6 +5932,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -5515,7 +5950,7 @@
       "article_title": "Moneys payable to Public Account of Republic",
       "citation": "Article 86",
       "text": "86. All moneys received by or deposited with – (a) any person employed in the service of the Republic or in connection with the affairs of the Republic, other than revenues or moneys which by virtue of clause (1) of article 84 shall form part of the Consolidated Fund; or (b) any court to the credit of any cause, matter, account or persons, shall be paid into the Public Account of the Republic.",
-      "intro": "All moneys received by or deposited with – shall be paid into the Public Account of the Republic.",
+      "intro": "All moneys received by or deposited with –",
       "continuation": "shall be paid into the Public Account of the Republic.",
       "clauses": [],
       "subclauses": [
@@ -5524,6 +5959,7 @@
           "text": "any person employed in the service of the Republic or in connection with the affairs of the Republic, other than revenues or moneys which by virtue of clause (1) of article 84 shall form part of the Consolidated Fund; or",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         },
         {
@@ -5531,12 +5967,14 @@
           "text": "any court to the credit of any cause, matter, account or persons,",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         }
       ],
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -5564,18 +6002,20 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
         {
           "clause_no": "2",
-          "text": "The annual financial statement shall show separately – and shall distinguish expenditure on revenue account from other expenditure.",
+          "text": "The annual financial statement shall show separately –",
           "subclauses": [
             {
               "label": "a",
               "text": "the sums required to meet expenditure charged by or under this Constitution upon the Consolidated Fund; and",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -5583,12 +6023,14 @@
               "text": "the sums required to meet other expenditure proposed to be made from the Consolidated Fund;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "and shall distinguish expenditure on revenue account from other expenditure.",
           "footnote_ids": []
         }
@@ -5597,6 +6039,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -5620,12 +6063,19 @@
       "subclauses": [
         {
           "label": "a",
-          "text": "the remuneration payable to the President and other expenditure relating to his office; [fn:56] [* * *]",
+          "text": "the remuneration payable to the President and other expenditure relating to his office;",
           "items": [],
           "provisos": [],
-          "footnote_ids": [
-            "56"
-          ]
+          "omitted": [
+            {
+              "text": "[fn:56] [* * *]",
+              "is_omitted": true,
+              "footnote_ids": [
+                "56"
+              ]
+            }
+          ],
+          "footnote_ids": []
         },
         {
           "label": "b",
@@ -5658,6 +6108,7 @@
             }
           ],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         },
         {
@@ -5665,6 +6116,7 @@
           "text": "the administrative expenses of, including remuneration payable to, officers and servants of Parliament, the Supreme Court, the Comptroller and Auditor General, the Election Commission and the Public Service Commissions.]",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         },
         {
@@ -5672,6 +6124,7 @@
           "text": "all debt charges for which the Government is liable, including interest, sinking fund charges, the repayment or amortisation of capital, and other expenditure in connection with the raising of loans and the service and redemption of debt;",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         },
         {
@@ -5679,6 +6132,7 @@
           "text": "any sums required to satisfy a judgment, decree or award against the Republic by any court or tribunal; and",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         },
         {
@@ -5686,12 +6140,14 @@
           "text": "any other expenditure charged upon the Consolidated Fund by this Constitution or by Act of Parliament.",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         }
       ],
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "56",
         "57",
@@ -5727,6 +6183,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -5737,6 +6194,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -5747,6 +6205,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -5755,6 +6214,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -5784,6 +6244,7 @@
               "text": "the grants so made by Parliament; and",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -5791,12 +6252,14 @@
               "text": "the expenditure charged on the Consolidated Fund but not exceeding in any case the amount shown in the annual financial statement laid before Parliament.",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -5807,6 +6270,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -5817,6 +6281,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -5825,6 +6290,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -5842,7 +6308,7 @@
       "article_title": "Supplementary and excess grants",
       "citation": "Article 91",
       "text": "91. If in respect of any financial year it is found – (a) that the amount authorised to be expended for a particular service for the current financial year is insufficient or that a need has arisen for expenditure upon some new service not included in the annual financial statement for that year; or (b) that any money has been spent on a service during a financial year in excess of the amount granted for that service for that year; the President shall have power to authorise expenditure from the Consolidated Fund whether or not it is charged by or under the Constitution upon that Fund and shall cause to be laid before Parliament a supplementary financial statement setting out the estimated amount of the expenditure or, as the case may be, an excess financial statement setting out the amount of the excess, and the provisions of articles 87 to 90 shall (with the necessary adaptations) apply in relation to those statements as they apply in relation to the annual financial statement.",
-      "intro": "If in respect of any financial year it is found – the President shall have power to authorise expenditure from the Consolidated Fund whether or not it is charged by or under the Constitution upon that Fund and shall cause to be laid before Parliament a supplementary financial statement setting out the estimated amount of the expenditure or, as the case may be, an excess financial statement setting out the amount of the excess, and the provisions of articles 87 to 90 shall (with the necessary adaptations) apply in relation to those statements as they apply in relation to the annual financial statement.",
+      "intro": "If in respect of any financial year it is found –",
       "continuation": "the President shall have power to authorise expenditure from the Consolidated Fund whether or not it is charged by or under the Constitution upon that Fund and shall cause to be laid before Parliament a supplementary financial statement setting out the estimated amount of the expenditure or, as the case may be, an excess financial statement setting out the amount of the excess, and the provisions of articles 87 to 90 shall (with the necessary adaptations) apply in relation to those statements as they apply in relation to the annual financial statement.",
       "clauses": [],
       "subclauses": [
@@ -5851,6 +6317,7 @@
           "text": "that the amount authorised to be expended for a particular service for the current financial year is insufficient or that a need has arisen for expenditure upon some new service not included in the annual financial statement for that year; or",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         },
         {
@@ -5858,12 +6325,14 @@
           "text": "that any money has been spent on a service during a financial year in excess of the amount granted for that service for that year;",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         }
       ],
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -5886,13 +6355,14 @@
       "clauses": [
         {
           "clause_no": "1",
-          "text": "Notwithstanding anything in the foregoing provisions of this Chapter, Parliament shall have power and Parliament shall have power to authorise by law the withdrawal of moneys from the Consolidated Fund for the purposes for which such grants are made.",
+          "text": "Notwithstanding anything in the foregoing provisions of this Chapter, Parliament shall have power",
           "subclauses": [
             {
               "label": "a",
               "text": "to make any grant in advance in respect of the estimated expenditure for a part of any financial year pending the completion of the procedure prescribed in article 89 for the voting of such grant and the passing of a law in accordance with the provisions of article 90 in relation to that expenditure;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -5900,6 +6370,7 @@
               "text": "to make a grant for meeting an unexpected demand upon the resources of the Republic when on account of the magnitude or the indefinite character of the service the demand cannot be specified with the details ordinarily given in an annual financial statement;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -5907,12 +6378,14 @@
               "text": "to make an exceptional grant which forms no part of the current service of any financial year;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "and Parliament shall have power to authorise by law the withdrawal of moneys from the Consolidated Fund for the purposes for which such grants are made.",
           "footnote_ids": []
         },
@@ -5923,18 +6396,20 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
         {
           "clause_no": "3",
-          "text": "Notwithstanding anything contained in the foregoing provisions of this Chapter, if, in respect of a financial year, Parliament- the President may, upon the advice of the Prime Minister, by order, authorise the withdrawal from the Consolidated Fund moneys necessary to meet expenditure mentioned in the financial statement for that year for a period not exceeding sixty days in that year, pending the making of the grants and passing of the law.]",
+          "text": "Notwithstanding anything contained in the foregoing provisions of this Chapter, if, in respect of a financial year, Parliament-",
           "subclauses": [
             {
               "label": "a",
               "text": "has failed to make the grants under article 89 and pass the law under article 90 before the beginning of that year and has not also made any grant in advance under this article; or",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -5942,12 +6417,14 @@
               "text": "has failed to make the grants under article 89 and pass the law under article 90 before the expiration of the period for which the grants in advance, if any, were made under this article,",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "the President may, upon the advice of the Prime Minister, by order, authorise the withdrawal from the Consolidated Fund moneys necessary to meet expenditure mentioned in the financial statement for that year for a period not exceeding sixty days in that year, pending the making of the grants and passing of the law.]",
           "footnote_ids": []
         }
@@ -5956,6 +6433,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "59"
       ],
@@ -5984,6 +6462,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": true,
@@ -6031,10 +6510,12 @@
                 }
               ],
               "continuation": "",
+              "is_omitted": false,
               "footnote_ids": []
             }
           ],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": [
             "60"
@@ -6047,6 +6528,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -6057,6 +6539,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -6067,6 +6550,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -6075,6 +6559,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "60"
       ],
@@ -6106,6 +6591,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -6116,6 +6602,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -6126,6 +6613,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -6136,6 +6624,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -6144,6 +6633,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -6171,6 +6661,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -6183,6 +6674,7 @@
               "text": "has, for not less than ten years, been an advocate of the Supreme Court ; or",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -6190,6 +6682,7 @@
               "text": "has, for not less than ten years, held judicial office in the territory of Bangladesh ; or",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -6197,22 +6690,33 @@
               "text": "has such qualifications as may be prescribed by law for appointment as a Judge of the Supreme Court.",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
         {
           "clause_no": "3",
-          "text": "In this article, “Supreme Court” includes a court which at any time before the commencement of this Constitution exercised jurisdiction as a High Court in the territory of Bangladesh.",
+          "text": "In this article,",
           "subclauses": [],
           "items": [],
           "provisos": [],
-          "definitions": [],
+          "definitions": [
+            {
+              "term": "Supreme Court",
+              "text": "“Supreme Court” includes a court which at any time before the commencement of this Constitution exercised jurisdiction as a High Court in the territory of Bangladesh.",
+              "subclauses": [],
+              "is_omitted": false,
+              "footnote_ids": []
+            }
+          ],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -6221,6 +6725,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -6248,6 +6753,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -6258,6 +6764,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -6268,6 +6775,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -6278,6 +6786,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -6286,6 +6795,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "62"
       ],
@@ -6314,6 +6824,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -6342,10 +6853,12 @@
           "subclauses": [],
           "items": [],
           "continuation": "",
+          "is_omitted": false,
           "footnote_ids": []
         }
       ],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -6373,6 +6886,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -6383,6 +6897,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -6391,6 +6906,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -6415,6 +6931,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -6439,6 +6956,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -6466,6 +6984,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -6489,6 +7008,7 @@
                 }
               ],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -6507,12 +7027,14 @@
                 }
               ],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -6523,6 +7045,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -6535,6 +7058,7 @@
               "text": "prejudicing or interfering with any measure designed to implement any development programme, or any development work ; or",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -6542,22 +7066,33 @@
               "text": "being otherwise harmful to the public interest, the High Court Division shall not make an interim order unless the Attorney-General has heen given reasonable notice of the application and he (or an advocate authorised by him in that behalf) has been given an opportunity of being heard, and the High Court Division is satisfied that the interim order would not have the effect referred to in sub-clause (a) or sub-caluse (b).",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
         {
           "clause_no": "5",
-          "text": "In this article, unless the context otherwise requires, “person” includes a statutory public authority and any court or tribunal, other than a court or tribunal established under a law relating to the defence services of Bangladesh or any disciplined force or a tribunal to which article 117 applies.",
+          "text": "In this article, unless the context otherwise requires,",
           "subclauses": [],
           "items": [],
           "provisos": [],
-          "definitions": [],
+          "definitions": [
+            {
+              "term": "person",
+              "text": "“person” includes a statutory public authority and any court or tribunal, other than a court or tribunal established under a law relating to the defence services of Bangladesh or any disciplined force or a tribunal to which article 117 applies.",
+              "subclauses": [],
+              "is_omitted": false,
+              "footnote_ids": []
+            }
+          ],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -6566,6 +7101,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -6593,6 +7129,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -6605,6 +7142,7 @@
               "text": "certifies that the case involves a substantial question of law as to the interpretation of this Constitution ; or",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -6612,6 +7150,7 @@
               "text": "has confirmed a sentence of death or sentenced a person to death or to imprisonment for life ; or",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -6619,12 +7158,14 @@
               "text": "has imposed punishment on a person for contempt of that division ; and in such other cases as may be provided for by Act of Parliament.",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -6635,6 +7176,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -6645,6 +7187,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -6653,6 +7196,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -6677,6 +7221,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -6701,6 +7246,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -6725,6 +7271,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -6752,6 +7299,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -6762,6 +7310,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -6772,6 +7321,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -6782,6 +7332,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -6790,6 +7341,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -6814,6 +7366,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -6838,6 +7391,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -6864,6 +7418,7 @@
           "text": "either dispose of the case itself ; or",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         },
         {
@@ -6871,12 +7426,14 @@
           "text": "determine the question of law and return the case to the court from which it has been so withdrawn (or transfer it to another subordinate court) together with a copy of the judgment of the division on such question, and the court to which the case is so returned or transferred shall, on receipt thereof, proceed to dispose of the case in conformity with such judgment.",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         }
       ],
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -6901,6 +7458,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -6925,6 +7483,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -6952,6 +7511,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -6962,6 +7522,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -6970,6 +7531,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -6994,6 +7556,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -7018,6 +7581,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "63"
       ],
@@ -7046,6 +7610,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "64"
       ],
@@ -7074,6 +7639,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "65"
       ],
@@ -7107,6 +7673,7 @@
               "text": "the terms and conditions of persons in the service of the Republic, including the matters provided for in Part IX and the award of penalties or punishments;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -7114,6 +7681,7 @@
               "text": "the acquisition, administration, management and disposal of any property vested in or managed by the Government by or under any law, including the operation and management of, and service in any nationalised enterprise or statutory public authority;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -7121,12 +7689,14 @@
               "text": "any law to which clause (3) of article 102 applies.]",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -7141,10 +7711,12 @@
               "subclauses": [],
               "items": [],
               "continuation": "",
+              "is_omitted": false,
               "footnote_ids": []
             }
           ],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -7153,6 +7725,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "66"
       ],
@@ -7181,6 +7754,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": true,
@@ -7208,6 +7782,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": [
             "67"
@@ -7220,6 +7795,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -7232,6 +7808,7 @@
               "text": "a person who has held office as Chief Election Commissioner shall not be eligible for appointment in the service of the Republic;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -7239,12 +7816,14 @@
               "text": "any other Election Commissioner shall, on ceasing to hold office as such, be eligible for appointment as Chief Election Commissioner but shall not be otherwise eligible for appointment in the service of the Republic.",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -7255,6 +7834,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -7269,12 +7849,14 @@
               "subclauses": [],
               "items": [],
               "continuation": "",
+              "is_omitted": false,
               "footnote_ids": [
                 "68"
               ]
             }
           ],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -7285,6 +7867,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -7293,6 +7876,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "67",
         "68"
@@ -7328,6 +7912,7 @@
               "text": "hold elections to the office of President;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -7335,6 +7920,7 @@
               "text": "hold elections of members of Parliament;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -7342,6 +7928,7 @@
               "text": "delimit the constituencies for the purpose of elections to Parliament ; and",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -7349,12 +7936,14 @@
               "text": "prepare electoral rolls for the purpose of elections to the office of President and to Parliament.]",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -7365,6 +7954,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -7373,6 +7963,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "69"
       ],
@@ -7401,6 +7992,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -7425,6 +8017,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -7452,6 +8045,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": [
             "70"
@@ -7466,6 +8060,7 @@
               "text": "is a citizen of Bangladesh;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -7473,6 +8068,7 @@
               "text": "is not less than eighteen years of age;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -7480,6 +8076,7 @@
               "text": "does not stand declared by a competent court to be of unsound mind ;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -7487,21 +8084,30 @@
               "text": "is or is deemed by law to be a resident of that constituency ; and",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
               "label": "e",
-              "text": "has not been convicted of any offence under the Bangladesh Collaborators (Special Tribunals) Order, 1972 .] [fn:72] [* * *]",
+              "text": "has not been convicted of any offence under the Bangladesh Collaborators (Special Tribunals) Order, 1972 .]",
               "items": [],
               "provisos": [],
-              "footnote_ids": [
-                "72"
-              ]
+              "omitted": [
+                {
+                  "text": "[fn:72] [* * *]",
+                  "is_omitted": true,
+                  "footnote_ids": [
+                    "72"
+                  ]
+                }
+              ],
+              "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -7510,6 +8116,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "70",
         "71",
@@ -7549,10 +8156,12 @@
               "subclauses": [],
               "items": [],
               "continuation": "",
+              "is_omitted": false,
               "footnote_ids": []
             }
           ],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -7563,6 +8172,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -7575,6 +8185,7 @@
               "text": "in the case of a dissolution by reason of the expiration of its term, within the period of ninety days preceding such dissolution ; and",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -7587,15 +8198,18 @@
                   "subclauses": [],
                   "items": [],
                   "continuation": "",
+                  "is_omitted": false,
                   "footnote_ids": []
                 }
               ],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -7610,10 +8224,12 @@
               "subclauses": [],
               "items": [],
               "continuation": "",
+              "is_omitted": false,
               "footnote_ids": []
             }
           ],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": [
             "75"
@@ -7624,6 +8240,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "73",
         "74",
@@ -7656,6 +8273,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "76"
       ],
@@ -7686,6 +8304,7 @@
           "text": "the validity of any law relating to the delimitation of constituencies, or the allotment of seats to such constituencies, made or purporting to be made under article 124, shall not be called in question in any court;",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         },
         {
@@ -7693,6 +8312,7 @@
           "text": "no election to the [fn:77] [office of President [fn:78] [* * *]] or to Parliament shall be called in question except by an election petition presented to such authority and in such manner as may be provided for by or under any law made by Parliament.",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": [
             "77",
             "78"
@@ -7703,12 +8323,14 @@
           "text": "A court shall not pass any order or direction, ad interim or otherwise, in relation to an election for which schedule has been announced, unless the Election Commission has been given reasonable notice and an opportunity of being heard.]",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         }
       ],
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "77",
         "78",
@@ -7741,6 +8363,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -7768,6 +8391,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -7778,6 +8402,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -7786,6 +8411,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -7813,6 +8439,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -7823,6 +8450,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -7833,6 +8461,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -7843,6 +8472,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -7851,6 +8481,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -7878,6 +8509,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -7888,6 +8520,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": [
             "81"
@@ -7900,6 +8533,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -7910,6 +8544,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -7918,6 +8553,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "80",
         "81"
@@ -7948,6 +8584,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -7972,6 +8609,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -7996,6 +8634,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -8024,10 +8663,12 @@
           "subclauses": [],
           "items": [],
           "continuation": "",
+          "is_omitted": false,
           "footnote_ids": []
         }
       ],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -8052,6 +8693,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -8079,6 +8721,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -8109,10 +8752,12 @@
                 }
               ],
               "continuation": "",
+              "is_omitted": false,
               "footnote_ids": []
             }
           ],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -8123,6 +8768,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -8133,6 +8779,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -8141,6 +8788,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -8165,6 +8813,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -8189,6 +8838,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -8220,10 +8870,12 @@
               "subclauses": [],
               "items": [],
               "continuation": "",
+              "is_omitted": false,
               "footnote_ids": []
             }
           ],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -8234,6 +8886,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -8242,6 +8895,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -8269,6 +8923,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": [
             "82"
@@ -8281,6 +8936,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": [
             "83"
@@ -8293,6 +8949,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -8305,6 +8962,7 @@
               "text": "a chairman so ceasing shall be eligible for re appointment for one further term; and",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -8312,12 +8970,14 @@
               "text": "a member (other than the chairman) so ceasing shall be eligible for re appointment for one further term or for appointment as chairman of a public service commission.",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -8326,6 +8986,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "82",
         "83"
@@ -8361,6 +9022,7 @@
               "text": "to conduct tests and examinations for the selection of suitable persons for appointment to the service of the Republic;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -8368,6 +9030,7 @@
               "text": "to advise the President on any matter on which the commission is consulted under clause (2) or on any matter connected with its functions which is referred to the commission by the President; and",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -8375,12 +9038,14 @@
               "text": "such other functions as may be prescribed by law.",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -8393,6 +9058,7 @@
               "text": "matters relating to qualifications for, and methods of recruitment to, the service of the Republic;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -8400,6 +9066,7 @@
               "text": "the principles to be followed in making appointments to that service and promotions and transfers from one branch of the service to another, and the suitability of candidates for such appointments, promotions and transfers;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -8407,6 +9074,7 @@
               "text": "matters affecting the terms and conditions (including pension rights) of that service; and",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -8414,12 +9082,14 @@
               "text": "the discipline of the service.",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -8428,6 +9098,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -8455,6 +9126,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -8467,6 +9139,7 @@
               "text": "the cases, if any, in which its advice was not accepted and the reasons why it was not accepted;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -8474,12 +9147,14 @@
               "text": "the cases where the commission ought to have been consulted and was not consulted, and the reasons why it was not consulted.",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -8490,6 +9165,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -8498,6 +9174,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -8520,25 +9197,36 @@
       "clauses": [
         {
           "clause_no": "1",
-          "text": "If the President is satisfied that a grave emergency exists in which the security or economic life of Bangladesh, or any part thereof, is threatened by war or external aggression or internal disturbance, he may issue a Proclamation of Emergency [fn:85] [for one hundred twenty days]: [fn:86] [* * *]",
+          "text": "If the President is satisfied that a grave emergency exists in which the security or economic life of Bangladesh, or any part thereof, is threatened by war or external aggression or internal disturbance, he may issue a Proclamation of Emergency [fn:85] [for one hundred twenty days]:",
           "subclauses": [],
           "items": [],
           "provisos": [
+            {
+              "text": "[fn:86] [* * *]",
+              "subclauses": [],
+              "items": [],
+              "continuation": "",
+              "is_omitted": true,
+              "footnote_ids": [
+                "86"
+              ]
+            },
             {
               "text": "[fn:87] [Provided that such Proclamation shall require for its validity the prior counter signature of the Prime Minister.]",
               "subclauses": [],
               "items": [],
               "continuation": "",
+              "is_omitted": false,
               "footnote_ids": [
                 "87"
               ]
             }
           ],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": [
-            "85",
-            "86"
+            "85"
           ]
         },
         {
@@ -8550,6 +9238,7 @@
               "text": "may be revoked by a subsequent Proclamation;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -8557,31 +9246,43 @@
               "text": "shall be laid before Parliament;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
               "label": "c",
-              "text": "shall cease to operate at the expiration of one hundred and twenty days, unless before the expiration of that period it has been approved by a resolution of Parliament: [fn:88] [* * *]",
+              "text": "shall cease to operate at the expiration of one hundred and twenty days, unless before the expiration of that period it has been approved by a resolution of Parliament:",
               "items": [],
               "provisos": [
+                {
+                  "text": "[fn:88] [* * *]",
+                  "subclauses": [],
+                  "items": [],
+                  "continuation": "",
+                  "is_omitted": true,
+                  "footnote_ids": [
+                    "88"
+                  ]
+                },
                 {
                   "text": "Provided that if any such Proclamation is issued at a time when Parliament stands dissolved or the dissolution of Parliament takes place during the period of one hundred and twenty days referred to in sub clause (c), the Proclamation shall cease to operate at the expiration of thirty days from the date on which Parliament first meets after its re constitution, unless before that expiration of the said period of thirty days a resolution approving the Proclamation has been passed by Parliament [fn:89] [or at the expiration of one hundred and twenty days, whichever occurs first.].",
                   "subclauses": [],
                   "items": [],
                   "continuation": "",
+                  "is_omitted": false,
                   "footnote_ids": [
                     "89"
                   ]
                 }
               ],
-              "footnote_ids": [
-                "88"
-              ]
+              "omitted": [],
+              "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -8592,6 +9293,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -8600,6 +9302,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "85",
         "86",
@@ -8636,6 +9339,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -8663,6 +9367,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": [
             "90"
@@ -8675,6 +9380,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -8685,6 +9391,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -8693,6 +9400,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "90"
       ],
@@ -8739,9 +9447,11 @@
                 }
               ],
               "continuation": "",
+              "is_omitted": false,
               "footnote_ids": []
             }
           ],
+          "omitted": [],
           "footnote_ids": []
         },
         {
@@ -8749,12 +9459,14 @@
           "text": "when a Bill passed as aforesaid is presented to the President for his assent he shall, within the period of seven days after the Bill is presented to him assent to the Bill, and if he fails so to do he shall be deemed to have assented to it on the expiration of that period.]",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         }
       ],
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "91"
       ],
@@ -8788,6 +9500,7 @@
               "text": "all minerals and other things of value underlying any land of Bangladesh;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -8795,6 +9508,7 @@
               "text": "all lands, minerals and other things of value underlying the ocean within the territorial waters, or the ocean over the continental shelf, of Bangladesh; and",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -8802,12 +9516,14 @@
               "text": "any property located in Bangladesh that has no rightful owner.",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -8818,6 +9534,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -8826,6 +9543,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -8850,6 +9568,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -8877,6 +9596,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -8887,6 +9607,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -8895,6 +9616,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -8923,10 +9645,12 @@
           "subclauses": [],
           "items": [],
           "continuation": "",
+          "is_omitted": false,
           "footnote_ids": []
         }
       ],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "92"
       ],
@@ -8955,6 +9679,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -8984,6 +9709,7 @@
               "text": "they shall be those (if any) appertaining to the person holding or, as the case may be, acting in the office in question immediately before the commencement of this Constitution; or",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -8991,12 +9717,14 @@
               "text": "if the preceding sub clause is not applicable, they shall be determined by order made by the President.",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -9007,6 +9735,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -9021,10 +9750,12 @@
               "subclauses": [],
               "items": [],
               "continuation": "",
+              "is_omitted": false,
               "footnote_ids": []
             }
           ],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -9034,18 +9765,26 @@
           "subclauses": [
             {
               "label": "a",
-              "text": "President; [fn:93] [* * *]",
+              "text": "President;",
               "items": [],
               "provisos": [],
-              "footnote_ids": [
-                "93"
-              ]
+              "omitted": [
+                {
+                  "text": "[fn:93] [* * *]",
+                  "is_omitted": true,
+                  "footnote_ids": [
+                    "93"
+                  ]
+                }
+              ],
+              "footnote_ids": []
             },
             {
               "label": "b",
               "text": "Prime Minister;]",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -9053,6 +9792,7 @@
               "text": "Speaker or Deputy Speaker;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -9060,6 +9800,7 @@
               "text": "Minister, Minister of State or Deputy Minister;]",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -9067,6 +9808,7 @@
               "text": "Judge of the Supreme Court;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -9074,6 +9816,7 @@
               "text": "Comptroller and Auditor General;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -9081,6 +9824,7 @@
               "text": "Election Commissioner;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -9088,12 +9832,14 @@
               "text": "Member of a public service commission.",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -9102,6 +9848,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "93",
         "94",
@@ -9132,15 +9879,22 @@
       "clauses": [
         {
           "clause_no": "1",
-          "text": "A person elected or appointed to any office mentioned in the Third Schedule shall before entering upon the office make and subscribe an oath or affirmation (in this article referred to as “an oath”) in accordance with that Schedule. [fn:96] [* * *]",
+          "text": "A person elected or appointed to any office mentioned in the Third Schedule shall before entering upon the office make and subscribe an oath or affirmation (in this article referred to as “an oath”) in accordance with that Schedule.",
           "subclauses": [],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [
+            {
+              "text": "[fn:96] [* * *]",
+              "is_omitted": true,
+              "footnote_ids": [
+                "96"
+              ]
+            }
+          ],
           "continuation": "",
-          "footnote_ids": [
-            "96"
-          ]
+          "footnote_ids": []
         },
         {
           "clause_no": "2",
@@ -9149,6 +9903,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": [
             "97"
@@ -9161,6 +9916,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -9171,6 +9927,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -9179,6 +9936,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "96",
         "97",
@@ -9211,6 +9969,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -9238,6 +9997,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -9248,6 +10008,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -9256,6 +10017,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "99"
       ],
@@ -9286,6 +10048,7 @@
           "text": "The Laws Continuance Enforcement Order, made on 10th April, 1971;",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         },
         {
@@ -9293,6 +10056,7 @@
           "text": "The Provisional Constitution of Bangladesh Order, 1972;",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         },
         {
@@ -9300,6 +10064,7 @@
           "text": "The High Court of Bangladesh Order, 1972 (P.O. No. 5 of 1972);",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         },
         {
@@ -9307,6 +10072,7 @@
           "text": "The Bangladesh Comptroller and Auditor General Order, 1972 (P.O. No. 15 of 1972);",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         },
         {
@@ -9314,6 +10080,7 @@
           "text": "The Constituent Assembly of Bangladesh Order, 1972 (P.O. No. 22 of 1972);",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         },
         {
@@ -9321,6 +10088,7 @@
           "text": "The Bangladesh Election Commission Order, 1972 (P.O. No. 25 of 1972);",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         },
         {
@@ -9328,6 +10096,7 @@
           "text": "The Bangladesh Public Service Commissions Order, 1972 (P.O. No. 34 of 1972);",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         },
         {
@@ -9335,12 +10104,14 @@
           "text": "The Bangladesh Transaction of Government Business Order, 1972 (P.O. No. 58 of 1972).",
           "items": [],
           "provisos": [],
+          "omitted": [],
           "footnote_ids": []
         }
       ],
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -9485,6 +10256,7 @@
                   "text": "the army, navy or air force;",
                   "items": [],
                   "provisos": [],
+                  "omitted": [],
                   "footnote_ids": []
                 },
                 {
@@ -9492,6 +10264,7 @@
                   "text": "the police force;",
                   "items": [],
                   "provisos": [],
+                  "omitted": [],
                   "footnote_ids": []
                 },
                 {
@@ -9499,6 +10272,7 @@
                   "text": "any other force declared by law to be a disciplined force within the meaning of this definition;",
                   "items": [],
                   "provisos": [],
+                  "omitted": [],
                   "footnote_ids": []
                 }
               ],
@@ -9713,6 +10487,7 @@
               ]
             }
           ],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -9725,6 +10500,7 @@
               "text": "this Constitution as it applies in relation to an Act of Parliament;",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             },
             {
@@ -9732,12 +10508,14 @@
               "text": "any enactment repealed by this Constitution, or which by virtue thereof becomes void or ceases to have effect, as it applies in relation to any enactment repealed by Act of Parliament.",
               "items": [],
               "provisos": [],
+              "omitted": [],
               "footnote_ids": []
             }
           ],
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -9746,6 +10524,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [
         "100",
         "101",
@@ -9789,6 +10568,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -9799,6 +10579,7 @@
           "items": [],
           "provisos": [],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         },
@@ -9813,10 +10594,12 @@
               "subclauses": [],
               "items": [],
               "continuation": "",
+              "is_omitted": false,
               "footnote_ids": []
             }
           ],
           "definitions": [],
+          "omitted": [],
           "continuation": "",
           "footnote_ids": []
         }
@@ -9825,6 +10608,7 @@
       "items": [],
       "provisos": [],
       "definitions": [],
+      "omitted": [],
       "footnote_ids": [],
       "footnotes": {},
       "is_omitted": false,
@@ -9945,7 +10729,8 @@
     "article_count": 170,
     "omitted_count": 4,
     "clause_count": 277,
-    "definition_count": 44,
+    "definition_count": 49,
+    "omitted_stub_count": 11,
     "footnote_count": 106
   }
 }

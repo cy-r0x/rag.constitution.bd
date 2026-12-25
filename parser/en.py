@@ -18,6 +18,7 @@ DEFAULT_OUT = ROOT / "data" / "parsed" / "en.json"
 SOURCE_URL = "https://bdlaws.minlaw.gov.bd/act-print-367.html"
 
 SPACE_RE = re.compile(r"[ \t\r\f\v\u00a0]+")
+ZW_RE = re.compile(r"[\u200b\u200c\u200d]+")
 FOOTNOTE_MARK_RE = re.compile(r"\[fn:(\d+)\]")
 ARTICLE_NO_RE = re.compile(
     r"^\s*(?:\[fn:\d+\]\s*)*\[?\s*(\d+[A-Z]?)\s*\.",
@@ -35,6 +36,13 @@ DEFINITION_RE = re.compile(
     r"""^\s*(?:\[fn:\d+\]\s*)*\[?\s*[“"]([^”"]+)[”"]\s*(?:,[^,]*,)?\s*(means|includes|has)\b""",
     re.I,
 )
+INLINE_DEFINITION_RE = re.compile(
+    r"""[“"]([^”"]+)[”"]\s+(means|includes|has)\b""",
+    re.I,
+)
+TRAILING_OMISSION_RE = re.compile(
+    r"^(.*[.;:])((?:\s+\[fn:\d+\])*\s+\[\s*(?:\*\s*){3,}\])\s*$"
+)
 OMITTED_MARK_RE = re.compile(
     r"^\s*(?:\[fn:\d+\]\s*)*\[\s*(?:\*\s*){3,}\]\s*$"
 )
@@ -48,6 +56,7 @@ WRAP_START_RE = re.compile(r"^(to|of|in|with|by|from|on|at|as)\b", re.I)
 
 def normalize_space(text: str) -> str:
     text = text.replace("\xa0", " ")
+    text = ZW_RE.sub("", text)
     text = SPACE_RE.sub(" ", text)
     return text.strip()
 
@@ -175,6 +184,7 @@ def new_clause(clause_no: str, text: str) -> dict[str, Any]:
         "items": [],
         "provisos": [],
         "definitions": [],
+        "omitted": [],
         "continuation": "",
         "footnote_ids": footnote_ids_in(text),
     }
@@ -186,8 +196,24 @@ def new_subclause(label: str, text: str) -> dict[str, Any]:
         "text": text,
         "items": [],
         "provisos": [],
+        "omitted": [],
         "footnote_ids": footnote_ids_in(text),
     }
+
+
+def new_omitted(text: str) -> dict[str, Any]:
+    return {
+        "text": text,
+        "is_omitted": True,
+        "footnote_ids": footnote_ids_in(text),
+    }
+
+
+def split_trailing_omission(text: str) -> tuple[str, str | None]:
+    match = TRAILING_OMISSION_RE.match(text)
+    if not match:
+        return text, None
+    return match.group(1).rstrip(), match.group(2).strip()
 
 
 def new_item(label: str, text: str) -> dict[str, Any]:
@@ -198,12 +224,13 @@ def new_item(label: str, text: str) -> dict[str, Any]:
     }
 
 
-def new_proviso(text: str) -> dict[str, Any]:
+def new_proviso(text: str, omitted: bool = False) -> dict[str, Any]:
     return {
         "text": text,
         "subclauses": [],
         "items": [],
         "continuation": "",
+        "is_omitted": omitted,
         "footnote_ids": footnote_ids_in(text),
     }
 
@@ -227,7 +254,9 @@ def append_text(target: dict[str, Any], line: str) -> None:
 
 def append_continuation(target: dict[str, Any], line: str) -> None:
     target["continuation"] = normalize_space(f"{target.get('continuation', '')} {line}")
-    append_text(target, line)
+    for fid in footnote_ids_in(line):
+        if fid not in target["footnote_ids"]:
+            target["footnote_ids"].append(fid)
 
 
 def unit_is_open(text: str) -> bool:
@@ -240,8 +269,6 @@ def unit_is_open(text: str) -> bool:
 
 
 def is_same_unit_wrap(previous: str, line: str) -> bool:
-    if OMITTED_MARK_RE.match(line):
-        return True
     if unit_is_open(previous):
         return True
     if previous.rstrip().endswith(",") and WRAP_START_RE.match(line):
@@ -277,6 +304,7 @@ def split_body(lines: list[str], article_no: str | None) -> dict[str, Any]:
         "items": [],
         "provisos": [],
         "definitions": [],
+        "omitted": [],
     }
     if not lines:
         return empty
@@ -292,6 +320,7 @@ def split_body(lines: list[str], article_no: str | None) -> dict[str, Any]:
     article_items: list[dict[str, Any]] = []
     article_provisos: list[dict[str, Any]] = []
     article_definitions: list[dict[str, Any]] = []
+    article_omitted: list[dict[str, Any]] = []
     article_continuation = ""
 
     current_clause: dict[str, Any] | None = None
@@ -300,6 +329,8 @@ def split_body(lines: list[str], article_no: str | None) -> dict[str, Any]:
     current_proviso: dict[str, Any] | None = None
     current_definition: dict[str, Any] | None = None
     last_letter: str | None = None
+    pending_omitted: dict[str, Any] | None = None
+    pending_omitted_tail: str | None = None
     in_definitions = article_no == "152"
 
     def letter_list() -> list[dict[str, Any]]:
@@ -363,6 +394,33 @@ def split_body(lines: list[str], article_no: str | None) -> dict[str, Any]:
         current_definition = None
         last_letter = None
 
+    def proviso_bucket() -> list[dict[str, Any]]:
+        if current_subclause is not None:
+            return current_subclause["provisos"]
+        if current_clause is not None:
+            return current_clause["provisos"]
+        return article_provisos
+
+    def flush_pending_omitted(as_proviso: bool) -> None:
+        nonlocal pending_omitted, pending_omitted_tail
+        stub_text = pending_omitted_tail
+        stub = pending_omitted
+        pending_omitted = None
+        pending_omitted_tail = None
+        if stub is None and stub_text is None:
+            return
+        if stub is None:
+            stub = new_omitted(stub_text or "")
+        if as_proviso:
+            proviso_bucket().append(new_proviso(stub["text"], omitted=True))
+            return
+        if current_subclause is not None:
+            current_subclause["omitted"].append(stub)
+        elif current_clause is not None:
+            current_clause["omitted"].append(stub)
+        else:
+            article_omitted.append(stub)
+
     for line in working:
         clause_match = CLAUSE_LINE_RE.match(line)
         proviso_match = PROVISO_LINE_RE.match(line)
@@ -377,14 +435,23 @@ def split_body(lines: list[str], article_no: str | None) -> dict[str, Any]:
                 current_item is not None,
             )
 
+        if pending_omitted is not None or pending_omitted_tail is not None:
+            flush_pending_omitted(as_proviso=bool(proviso_match) and not omitted_def)
+
         if clause_match:
             current_clause = new_clause(
                 clause_match.group(1),
                 CLAUSE_LINE_RE.sub("", line, count=1).strip(),
             )
+            head, omitted_tail = split_trailing_omission(current_clause["text"])
+            if omitted_tail:
+                current_clause["text"] = head
+                current_clause["footnote_ids"] = footnote_ids_in(head)
             clauses.append(current_clause)
             reset_below_clause()
             in_definitions = article_no == "152" and current_clause["clause_no"] == "1"
+            if omitted_tail:
+                pending_omitted_tail = omitted_tail
             continue
 
         if proviso_match:
@@ -411,6 +478,12 @@ def split_body(lines: list[str], article_no: str | None) -> dict[str, Any]:
             in_definitions = True
             continue
 
+        if OMITTED_MARK_RE.match(line):
+            pending_omitted = new_omitted(line)
+            current_item = None
+            current_proviso = None
+            continue
+
         if paren_kind == "letter":
             new_label = paren_match.group(1).lower()
             outer_letters = []
@@ -430,9 +503,15 @@ def split_body(lines: list[str], article_no: str | None) -> dict[str, Any]:
                 new_label,
                 PAREN_LABEL_RE.sub("", line, count=1).strip(),
             )
+            head, omitted_tail = split_trailing_omission(current_subclause["text"])
+            if omitted_tail:
+                current_subclause["text"] = head
+                current_subclause["footnote_ids"] = footnote_ids_in(head)
             letter_list().append(current_subclause)
             current_item = None
             last_letter = current_subclause["label"]
+            if omitted_tail:
+                pending_omitted_tail = omitted_tail
             continue
 
         if paren_kind == "roman":
@@ -459,7 +538,6 @@ def split_body(lines: list[str], article_no: str | None) -> dict[str, Any]:
             article_subclauses or article_items or article_provisos
         ):
             article_continuation = normalize_space(f"{article_continuation} {line}")
-            intro_parts.append(line)
             current_item = None
             current_subclause = None
             continue
@@ -469,8 +547,10 @@ def split_body(lines: list[str], article_no: str | None) -> dict[str, Any]:
         else:
             intro_parts.append(line)
 
+    flush_pending_omitted(as_proviso=False)
+
     intro = normalize_space(" ".join(intro_parts))
-    return {
+    structure = {
         "intro": intro,
         "continuation": article_continuation,
         "clauses": clauses,
@@ -478,7 +558,26 @@ def split_body(lines: list[str], article_no: str | None) -> dict[str, Any]:
         "items": article_items,
         "provisos": article_provisos,
         "definitions": article_definitions,
+        "omitted": article_omitted,
     }
+    attach_inline_definitions(structure, article_no)
+    return structure
+
+
+def attach_inline_definitions(structure: dict[str, Any], article_no: str | None) -> None:
+    if article_no == "152":
+        return
+    for clause in structure["clauses"]:
+        match = INLINE_DEFINITION_RE.search(clause["text"])
+        if not match or clause["definitions"]:
+            continue
+        lead = clause["text"][: match.start()].strip()
+        definition = new_definition(match.group(1), clause["text"][match.start() :].strip())
+        definition["subclauses"] = clause["subclauses"]
+        clause["text"] = lead
+        clause["subclauses"] = []
+        clause["definitions"].append(definition)
+        clause["footnote_ids"] = footnote_ids_in(lead)
 
 
 def recover_omitted_article_no(
@@ -636,6 +735,7 @@ def parse_articles(soup: BeautifulSoup) -> tuple[list[dict[str, Any]], list[dict
             "items": structure["items"],
             "provisos": structure["provisos"],
             "definitions": structure["definitions"],
+            "omitted": structure["omitted"],
             "footnote_ids": footnote_ids_in(title + " " + body_text),
             "footnotes": inline_notes,
             "is_omitted": is_omitted,
@@ -682,6 +782,37 @@ def parse_english(html_path: Path) -> dict[str, Any]:
             "definition_count": sum(
                 len(article.get("definitions") or [])
                 + sum(len(clause.get("definitions") or []) for clause in article["clauses"])
+                for article in articles
+            ),
+            "omitted_stub_count": sum(
+                len(article.get("omitted") or [])
+                + sum(1 for proviso in article.get("provisos") or [] if proviso.get("is_omitted"))
+                + sum(len(clause.get("omitted") or []) for clause in article["clauses"])
+                + sum(
+                    1
+                    for clause in article["clauses"]
+                    for proviso in clause.get("provisos") or []
+                    if proviso.get("is_omitted")
+                )
+                + sum(len(sub.get("omitted") or []) for sub in article.get("subclauses") or [])
+                + sum(
+                    1
+                    for sub in article.get("subclauses") or []
+                    for proviso in sub.get("provisos") or []
+                    if proviso.get("is_omitted")
+                )
+                + sum(
+                    len(sub.get("omitted") or [])
+                    for clause in article["clauses"]
+                    for sub in clause.get("subclauses") or []
+                )
+                + sum(
+                    1
+                    for clause in article["clauses"]
+                    for sub in clause.get("subclauses") or []
+                    for proviso in sub.get("provisos") or []
+                    if proviso.get("is_omitted")
+                )
                 for article in articles
             ),
             "footnote_count": len(endnotes),
@@ -791,10 +922,90 @@ def validate(doc: dict[str, Any]) -> list[str]:
         errors.append("Article 86 continuation was not recovered")
     elif any("shall be paid into the Public Account" in s["text"] for s in art_86["subclauses"]):
         errors.append("Article 86 continuation was glued to the last subclause")
+    elif "shall be paid into the Public Account" in (art_86.get("intro") or ""):
+        errors.append("Article 86 continuation leaked into the intro")
+
+    art_70 = next((a for a in doc["articles"] if a["article_no"] == "70"), None)
+    if art_70 is None or "shall not thereby be disqualified" not in (art_70.get("continuation") or ""):
+        errors.append("Article 70 continuation was not recovered")
+    elif "shall not thereby be disqualified" in (art_70.get("intro") or ""):
+        errors.append("Article 70 continuation leaked into the intro")
+
+    art_7a_clause = art_7a["clauses"][0] if art_7a and art_7a["clauses"] else None
+    if art_7a_clause and "guilty of sedition" in (art_7a_clause.get("text") or ""):
+        errors.append("Article 7A clause (1) continuation leaked into clause text")
 
     art_142 = next((a for a in doc["articles"] if a["article_no"] == "142"), None)
     if art_142 is None or [s["label"] for s in art_142["subclauses"]] != ["a", "b"]:
         errors.append("Article 142 subclauses (a) and (b) were not parsed at article level")
+
+    if doc["title"] != "The Constitution of the People’s Republic of Bangladesh":
+        errors.append(f"title does not match the official wording: {doc['title']!r}")
+
+    expected_defs = {
+        "58": "Minister",
+        "73A": "Minister",
+        "81": "Money Bill",
+        "95": "Supreme Court",
+        "102": "person",
+        "152": "session",
+    }
+    for article_no, term in expected_defs.items():
+        art = next((a for a in doc["articles"] if a["article_no"] == article_no), None)
+        terms = []
+        if art:
+            terms.extend(d.get("term") for d in art.get("definitions") or [])
+            for clause in art["clauses"]:
+                terms.extend(d.get("term") for d in clause.get("definitions") or [])
+        if term not in terms:
+            errors.append(f"Article {article_no} definition {term!r} was not split")
+
+    art_81 = next((a for a in doc["articles"] if a["article_no"] == "81"), None)
+    money_bill = None
+    if art_81 and art_81["clauses"]:
+        money_bill = next(
+            (d for d in art_81["clauses"][0].get("definitions") or [] if d.get("term") == "Money Bill"),
+            None,
+        )
+    if money_bill is None or [s["label"] for s in money_bill.get("subclauses") or []] != [
+        "a", "b", "c", "d", "e", "f"
+    ]:
+        errors.append("Article 81 Money Bill definition subclauses were not nested")
+
+    def glued_omission(text: str) -> bool:
+        return bool(re.search(r"[.;:]\s+(?:\[fn:\d+\]\s*)*\[\s*(?:\*\s*){3,}\]\s*$", text or ""))
+
+    art_25 = next((a for a in doc["articles"] if a["article_no"] == "25"), None)
+    if (
+        art_25 is None
+        or not art_25["subclauses"][-1].get("omitted")
+        or glued_omission(art_25["subclauses"][-1]["text"])
+    ):
+        errors.append("Article 25 omitted clause (2) was not kept as its own stub")
+
+    art_63 = next((a for a in doc["articles"] if a["article_no"] == "63"), None)
+    if art_63 is None or not art_63["clauses"][0].get("omitted") or glued_omission(art_63["clauses"][0]["text"]):
+        errors.append("Article 63 omitted clauses were not kept as their own stub")
+
+    art_66 = next((a for a in doc["articles"] if a["article_no"] == "66"), None)
+    clause_66_2 = next((c for c in (art_66 or {}).get("clauses") or [] if c["clause_no"] == "2"), None)
+    sub_66_d = next((s for s in (clause_66_2 or {}).get("subclauses") or [] if s["label"] == "d"), None)
+    if sub_66_d is None or not sub_66_d.get("omitted") or glued_omission(sub_66_d["text"]):
+        errors.append("Article 66 omitted subclause (dd) was not kept as its own stub")
+
+    art_148 = next((a for a in doc["articles"] if a["article_no"] == "148"), None)
+    if art_148 is None or not art_148["clauses"][0].get("omitted") or glued_omission(art_148["clauses"][0]["text"]):
+        errors.append("Article 148 omitted clause (1A) was not kept as its own stub")
+
+    art_141a = next((a for a in doc["articles"] if a["article_no"] == "141A"), None)
+    provisos_141a = art_141a["clauses"][0].get("provisos") if art_141a and art_141a["clauses"] else []
+    if [bool(p.get("is_omitted")) for p in provisos_141a] != [True, False]:
+        errors.append("Article 141A omitted proviso was not kept before the live proviso")
+    sub_141a_c = None
+    if art_141a and len(art_141a["clauses"]) > 1:
+        sub_141a_c = next((s for s in art_141a["clauses"][1].get("subclauses") or [] if s["label"] == "c"), None)
+    if sub_141a_c is None or [bool(p.get("is_omitted")) for p in sub_141a_c.get("provisos") or []] != [True, False]:
+        errors.append("Article 141A subclause (c) omitted proviso was not kept before the live proviso")
     return errors
 
 
@@ -814,7 +1025,7 @@ def main() -> None:
     print(
         "parts={part_count} chapters={chapter_count} articles={article_count} "
         "omitted={omitted_count} clauses={clause_count} definitions={definition_count} "
-        "footnotes={footnote_count}".format(**stats)
+        "omitted_stubs={omitted_stub_count} footnotes={footnote_count}".format(**stats)
     )
     if errors:
         print("VALIDATION FAILED")
