@@ -63,8 +63,18 @@ These must stay true unless the official source itself changes.
 - Article ৮১ has child `bn:art-৮১:cl-১:def-অর্থবিল`, and that child keeps subclauses `(ক)`–`(চ)`.
 - Chunk metadata keeps language, part, chapter, article, and citation.
 
+## Embeddings
+
+- 946 child vectors: 472 English, 474 Bengali.
+- No parent chunk is embedded.
+- Vectors are 384-dimensional and L2-normalized.
+- `data/embeddings/children.json` ids match the child ids in `data/chunks/en.json` and `data/chunks/bn.json`.
+- Stored embedding records keep the original chunk `text`.
+- Embedder validation must pass before treating output as current.
+
 ## Process
 
 - Use `.venv/bin/python`.
+- Embedding reads `EMBEDDER_MODEL_NAME`, `EMBEDDER_MODEL_DIM`, `PASSAGE_PREFIX`, and `QUERY_PREFIX` from `.env`.
 - Parser and chunker validation must pass before treating output as current.
 - Do not commit unless asked.

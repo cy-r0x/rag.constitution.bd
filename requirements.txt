@@ -1,0 +1,5 @@
+beautifulsoup4
+lxml
+fastembed
+numpy
+python-dotenv

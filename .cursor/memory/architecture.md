@@ -1,6 +1,6 @@
 # Architecture
 
-RAG corpus for the Constitution of Bangladesh. English and Bengali parse and chunking exist. Embeddings, retrieval, and answering are not built yet.
+RAG corpus for the Constitution of Bangladesh. English and Bengali parse, chunking, and child embeddings exist. Retrieval and answering are not built yet.
 
 ## Sources
 
@@ -21,10 +21,12 @@ raw HTML
   -> data/parsed/{lang}.json
   -> chunker/{lang}.py
   -> data/chunks/{lang}.json
-  -> embed / index / retrieve   [not built]
+  -> embedder/embed.py
+  -> data/embeddings/
+  -> retrieve / answer   [not built]
 ```
 
-English and Bengali are implemented through chunking.
+English and Bengali are implemented through child-chunk embeddings.
 
 ## Code layout
 
@@ -35,11 +37,15 @@ English and Bengali are implemented through chunking.
 | `parser/bn.py` | Walk cleaned Bengali HTML into a document tree. |
 | `chunker/en.py` | Turn the English tree into parent-child chunks. |
 | `chunker/bn.py` | Turn the Bengali tree into parent-child chunks. |
+| `embedder/embed.py` | Embed English and Bengali child chunks locally. |
+| `.env.example` | Embedding model name, dimension, and E5 prefix template. |
 | `docs/html-patterns.md` | HTML contract for parsing and chunking. |
+| `requirements.txt` | Python dependencies for parse, chunk, and embed. |
 | `data/parsed/en.json` | Parsed English constitution. |
 | `data/parsed/bn.json` | Parsed Bengali constitution. |
 | `data/chunks/en.json` | English parent-child chunks. |
 | `data/chunks/bn.json` | Bengali parent-child chunks. |
+| `data/embeddings/` | Child records, vectors, and embedding manifest. |
 
 ## Parsed English tree
 
@@ -72,6 +78,16 @@ Every chunk carries `chunk_id`, `parent_id`, `role`, `kind`, part/chapter/articl
 Current English chunk stats: 171 parents, 472 children, 643 chunks, 277 clause children, 49 definition children, 48 article-level subclause children.
 
 Current Bengali chunk stats: 171 parents, 474 children, 645 chunks, 277 clause children, 50 definition children, 48 article-level subclause children.
+
+## Embeddings
+
+Only child chunks are embedded. Parents stay as expansion context.
+
+- Model: `intfloat/multilingual-e5-small`, local FastEmbed ONNX, 384 dimensions
+- 946 child vectors: 472 English, 474 Bengali
+- Passage text prefixes the constitution name, citation, title, and legal text
+- `[fn:N]` markers are stripped only from embed text
+- Query text uses the `QUERY_PREFIX` from `.env`; passages use `PASSAGE_PREFIX`
 
 ## Runtime
 

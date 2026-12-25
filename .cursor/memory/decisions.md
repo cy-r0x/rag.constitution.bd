@@ -40,6 +40,16 @@
 - Definition children stay separate from the clause lead-in. Article 152 clause `(1)` is only the lead-in; each definition is its own child.
 - Chunk `text` keeps the legal wording. Citation and hierarchy live in metadata.
 
+## Embeddings
+
+- Use a local multilingual model. No embedding API key.
+- Model is `intfloat/multilingual-e5-small` through FastEmbed.
+- Embedding model name, dimension, and E5 prefixes live in `.env`. `.env.example` is the template.
+- Embed child chunks only. Parents are retrieved by expansion.
+- Embed English and Bengali children in one matrix.
+- Passage text may add constitution name, citation, and title. Stored chunk `text` stays the legal wording.
+- Strip `[fn:N]` only when building embed text.
+
 ## Verification
 
 - Exact match means text and structure.

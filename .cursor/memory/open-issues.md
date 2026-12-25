@@ -2,7 +2,7 @@
 
 ## Not built yet
 
-- Embedding, index, retrieval, and answer generation.
+- Index, retrieval, and answer generation.
 - README still only contains the project title.
 
 ## Source limits

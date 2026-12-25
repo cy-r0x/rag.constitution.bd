@@ -41,6 +41,14 @@ Reads `sources/html/cleaned/act-print-957.bn.html`. Writes `data/parsed/bn.json`
 
 Reads `data/parsed/bn.json`. Writes `data/chunks/bn.json`. Exits non-zero if validation fails.
 
+7. Copy `.env.example` to `.env` if needed, then embed child chunks:
+
+```bash
+.venv/bin/python embedder/embed.py
+```
+
+Reads `data/chunks/en.json` and `data/chunks/bn.json`, plus model settings from `.env`. Writes `data/embeddings/children.json`, `vectors.npy`, and `manifest.json`. Exits non-zero if validation fails.
+
 ## Parse walk
 
 From `docs/html-patterns.md`:
@@ -77,9 +85,8 @@ The article number lives in `.txt-details`, not `.txt-head`. Part and chapter he
 
 Not built yet:
 
-1. Embed child chunks.
-2. Retrieve children, then expand to the parent article or preamble.
-3. Answer with citation metadata.
+1. Retrieve children, then expand to the parent article or preamble.
+2. Answer with citation metadata.
 
 ## Verification habit
 

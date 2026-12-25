@@ -1,0 +1,15 @@
+{
+  "model": "intfloat/multilingual-e5-small",
+  "dim": 384,
+  "passage_prefix": "passage: ",
+  "query_prefix": "query: ",
+  "child_count": 946,
+  "en_child_count": 472,
+  "bn_child_count": 474,
+  "vector_file": "data/embeddings/vectors.npy",
+  "record_file": "data/embeddings/children.json",
+  "source_files": [
+    "data/chunks/en.json",
+    "data/chunks/bn.json"
+  ]
+}

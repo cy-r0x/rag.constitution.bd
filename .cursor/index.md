@@ -16,4 +16,6 @@ Related repo docs outside `.cursor/`:
 | File | What it is |
 |---|---|
 | `docs/html-patterns.md` | HTML contract for the print pages, parser, and parent-child chunks. |
+| `requirements.txt` | Python dependencies for parse, chunk, and embed. |
+| `.env.example` | Embedding model name, dimension, and E5 prefix template. |
 | `README.md` | Repo title only. |
