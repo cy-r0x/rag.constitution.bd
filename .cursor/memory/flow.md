@@ -49,6 +49,14 @@ Reads `data/parsed/bn.json`. Writes `data/chunks/bn.json`. Exits non-zero if val
 
 Reads `data/chunks/en.json` and `data/chunks/bn.json`, plus model settings from `.env`. Writes `data/embeddings/children.json`, `vectors.npy`, and `manifest.json`. Exits non-zero if validation fails.
 
+8. Seed Neon:
+
+```bash
+.venv/bin/python db/seed.py
+```
+
+Reads chunk JSON, embedding artifacts, and `DATABASE_URL` from `.env`. Creates `chunks` if needed, replaces table rows, and exits non-zero if validation fails.
+
 ## Parse walk
 
 From `docs/html-patterns.md`:
@@ -85,7 +93,7 @@ The article number lives in `.txt-details`, not `.txt-head`. Part and chapter he
 
 Not built yet:
 
-1. Retrieve children, then expand to the parent article or preamble.
+1. Retrieve children from pgvector, then expand to the parent article or preamble.
 2. Answer with citation metadata.
 
 ## Verification habit

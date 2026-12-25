@@ -50,6 +50,12 @@
 - Passage text may add constitution name, citation, and title. Stored chunk `text` stays the legal wording.
 - Strip `[fn:N]` only when building embed text.
 
+## Database
+
+- Use Neon Postgres with pgvector. No local database.
+- `DATABASE_URL` lives in `.env`. `.env.example` keeps a placeholder.
+- Store parents and children in `chunks`. Embeddings stay on children only.
+
 ## Verification
 
 - Exact match means text and structure.

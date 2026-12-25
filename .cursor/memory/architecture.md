@@ -1,6 +1,6 @@
 # Architecture
 
-RAG corpus for the Constitution of Bangladesh. English and Bengali parse, chunking, and child embeddings exist. Retrieval and answering are not built yet.
+RAG corpus for the Constitution of Bangladesh. English and Bengali parse, chunking, child embeddings, and Neon pgvector storage exist. Retrieval and answering are not built yet.
 
 ## Sources
 
@@ -23,10 +23,12 @@ raw HTML
   -> data/chunks/{lang}.json
   -> embedder/embed.py
   -> data/embeddings/
+  -> db/seed.py
+  -> Neon Postgres + pgvector
   -> retrieve / answer   [not built]
 ```
 
-English and Bengali are implemented through child-chunk embeddings.
+English and Bengali are implemented through child-chunk embeddings and Neon storage.
 
 ## Code layout
 
@@ -38,9 +40,11 @@ English and Bengali are implemented through child-chunk embeddings.
 | `chunker/en.py` | Turn the English tree into parent-child chunks. |
 | `chunker/bn.py` | Turn the Bengali tree into parent-child chunks. |
 | `embedder/embed.py` | Embed English and Bengali child chunks locally. |
-| `.env.example` | Embedding model name, dimension, and E5 prefix template. |
+| `db/schema.sql` | Neon table for parent-child chunks and 384-d vectors. |
+| `db/seed.py` | Create the schema and load chunks plus child embeddings. |
+| `.env.example` | Embedding settings and Neon `DATABASE_URL` template. |
 | `docs/html-patterns.md` | HTML contract for parsing and chunking. |
-| `requirements.txt` | Python dependencies for parse, chunk, and embed. |
+| `requirements.txt` | Python dependencies for parse, chunk, embed, and Postgres. |
 | `data/parsed/en.json` | Parsed English constitution. |
 | `data/parsed/bn.json` | Parsed Bengali constitution. |
 | `data/chunks/en.json` | English parent-child chunks. |
@@ -88,6 +92,16 @@ Only child chunks are embedded. Parents stay as expansion context.
 - Passage text prefixes the constitution name, citation, title, and legal text
 - `[fn:N]` markers are stripped only from embed text
 - Query text uses the `QUERY_PREFIX` from `.env`; passages use `PASSAGE_PREFIX`
+
+## Database
+
+Neon Postgres stores the corpus. `DATABASE_URL` lives in `.env`.
+
+- Extension: `vector` 0.8.7
+- Table: `chunks`
+- Parents are stored without embeddings. Children keep the 384-d vector.
+- HNSW cosine index on child embeddings
+- Current rows: 342 parents, 946 children
 
 ## Runtime
 

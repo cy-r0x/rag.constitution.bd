@@ -3,3 +3,5 @@ lxml
 fastembed
 numpy
 python-dotenv
+psycopg[binary]
+pgvector

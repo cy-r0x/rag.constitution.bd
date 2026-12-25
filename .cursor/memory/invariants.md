@@ -72,9 +72,17 @@ These must stay true unless the official source itself changes.
 - Stored embedding records keep the original chunk `text`.
 - Embedder validation must pass before treating output as current.
 
+## Database
+
+- Neon `chunks` holds 342 parents and 946 children.
+- Only children have 384-d embeddings.
+- Child ids match `data/embeddings/children.json`.
+- Seed validation must pass before treating the database as current.
+
 ## Process
 
 - Use `.venv/bin/python`.
 - Embedding reads `EMBEDDER_MODEL_NAME`, `EMBEDDER_MODEL_DIM`, `PASSAGE_PREFIX`, and `QUERY_PREFIX` from `.env`.
+- Database access reads `DATABASE_URL` from `.env`.
 - Parser and chunker validation must pass before treating output as current.
 - Do not commit unless asked.
