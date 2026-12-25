@@ -20,5 +20,5 @@ Related repo docs outside `.cursor/`:
 | `.env.example` | Embedding, Neon, Ollama, and retrieval settings template. |
 | `db/schema.sql` | Neon `chunks` table and pgvector index. |
 | `db/seed.py` | Load parent-child chunks and child embeddings into Neon. |
-| `retrieve/retrieve.py` | Decompose cases, hybrid-search child hits, expand to parents, and answer with citations. |
+| `retrieve/retrieve.py` | Decompose cases, hybrid-search child hits, rerank, expand to parents, and answer with citations. |
 | `README.md` | Repo title only. |

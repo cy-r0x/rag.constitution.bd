@@ -86,6 +86,7 @@ These must stay true unless the official source itself changes.
 - Simple questions keep the original query first in the search-phrase list.
 - Case retrieval searches the fact sentences, plus any legal search phrases the instruct model writes from those facts.
 - Search stays in the query language.
+- Hybrid candidates are reranked unless `--no-rerank` is set.
 - `OLLAMA_MODEL` is an instruct model.
 
 ## Process
@@ -93,6 +94,6 @@ These must stay true unless the official source itself changes.
 - Use `.venv/bin/python`.
 - Embedding reads `EMBEDDER_MODEL_NAME`, `EMBEDDER_MODEL_DIM`, `PASSAGE_PREFIX`, and `QUERY_PREFIX` from `.env`.
 - Database access reads `DATABASE_URL` from `.env`.
-- Retrieval and answering read `OLLAMA_HOST`, `OLLAMA_MODEL`, `RETRIEVE_TOP_K`, and `PARAPHRASE_COUNT` from `.env`.
+- Retrieval and answering read `OLLAMA_HOST`, `OLLAMA_MODEL`, `RETRIEVE_TOP_K`, `PARAPHRASE_COUNT`, and `RERANKER_MODEL_NAME` from `.env`.
 - Parser and chunker validation must pass before treating output as current.
 - Do not commit unless asked.

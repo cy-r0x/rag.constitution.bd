@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Decompose cases, hybrid-search constitution children, and answer from the hits."""
+"""Decompose cases, hybrid-search constitution children, rerank, and answer from the hits."""
 
 from __future__ import annotations
 
@@ -23,6 +23,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from embedder.embed import QUERY_PREFIX, load_model  # noqa: E402
+from fastembed.rerank.cross_encoder import TextCrossEncoder  # noqa: E402
 
 load_dotenv(ROOT / ".env")
 RRF_K = 60
@@ -243,6 +244,42 @@ def paraphrase_query(query: str, count: int) -> list[str]:
     return unique_keep_order([query, *paraphrases])[: count + 1]
 
 
+_RERANKER: TextCrossEncoder | None = None
+
+
+def load_reranker() -> TextCrossEncoder:
+    global _RERANKER
+    if _RERANKER is None:
+        _RERANKER = TextCrossEncoder(model_name=require_env("RERANKER_MODEL_NAME"))
+    return _RERANKER
+
+
+def rerank_document(hit: dict[str, Any]) -> str:
+    parts = [
+        hit.get("citation") or "",
+        hit.get("article_title") or "",
+        hit.get("text") or "",
+    ]
+    return " ".join(part for part in parts if part)
+
+
+def rerank_hits(
+    query: str,
+    hits: list[dict[str, Any]],
+    top_k: int,
+) -> list[dict[str, Any]]:
+    if not hits:
+        return []
+    scores = list(load_reranker().rerank(query, [rerank_document(hit) for hit in hits]))
+    ranked = sorted(zip(scores, hits), key=lambda item: item[0], reverse=True)[:top_k]
+    results = []
+    for score, hit in ranked:
+        item = dict(hit)
+        item["score"] = float(score)
+        results.append(item)
+    return results
+
+
 def embed_queries(queries: list[str]) -> list[np.ndarray]:
     model = load_model()
     vectors = []
@@ -453,26 +490,32 @@ def retrieve(
     top_k: int,
     paraphrase: bool = True,
     decompose: bool = True,
+    rerank: bool = True,
 ) -> tuple[list[str], list[dict[str, Any]]]:
     language = query_language(query)
     case_issues = decompose_case(query) if decompose and looks_like_case(query) else []
     if case_issues:
         queries = case_issues
         result_k = max(top_k, 8)
-        candidate_k = max(result_k * 2, 8)
+        candidate_k = max(result_k * 2, 16)
         vectors = embed_queries(queries)
         with connect() as conn:
             ensure_search_index(conn)
             issue_lists = [
-                hybrid_search(conn, query_text, vector, language, max(candidate_k, 16))
+                hybrid_search(conn, query_text, vector, language, candidate_k)
                 for query_text, vector in zip(queries, vectors)
+            ]
+        if rerank:
+            issue_lists = [
+                rerank_hits(query_text, hits, candidate_k)
+                for query_text, hits in zip(queries, issue_lists)
             ]
         return queries, merge_issue_hits(issue_lists, result_k)
 
     queries = [query]
     if paraphrase:
         queries = paraphrase_query(query, int(require_env("PARAPHRASE_COUNT")))
-    candidate_k = max(top_k * 2, 8)
+    candidate_k = max(top_k * 4, 16)
     vectors = embed_queries(queries)
     ranked_lists = []
     with connect() as conn:
@@ -481,7 +524,12 @@ def retrieve(
             ranked_lists.append(
                 hybrid_search(conn, query_text, vector, language, candidate_k)
             )
-    return queries, fuse_hits(ranked_lists, top_k)
+    hits = fuse_hits(ranked_lists, candidate_k)
+    if rerank:
+        hits = rerank_hits(query, hits, top_k)
+    else:
+        hits = hits[:top_k]
+    return queries, hits
 
 
 def answer_with_ollama(query: str, hits: list[dict[str, Any]]) -> str:
@@ -563,6 +611,7 @@ def main() -> None:
     parser.add_argument("--json", action="store_true", help="Print hits as JSON")
     parser.add_argument("--no-paraphrase", action="store_true", help="Search with the original query only")
     parser.add_argument("--no-decompose", action="store_true", help="Do not split a case into issues")
+    parser.add_argument("--no-rerank", action="store_true", help="Keep hybrid ranking without the reranker")
     args = parser.parse_args()
 
     queries, hits = retrieve(
@@ -570,6 +619,7 @@ def main() -> None:
         args.top_k,
         paraphrase=not args.no_paraphrase,
         decompose=not args.no_decompose,
+        rerank=not args.no_rerank,
     )
     if not hits:
         raise SystemExit("no retrieval hits")

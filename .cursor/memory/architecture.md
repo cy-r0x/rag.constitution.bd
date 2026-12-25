@@ -43,7 +43,7 @@ English and Bengali are implemented through retrieval over Neon child embeddings
 | `embedder/embed.py` | Embed English and Bengali child chunks locally. |
 | `db/schema.sql` | Neon table for parent-child chunks and 384-d vectors. |
 | `db/seed.py` | Create the schema and load chunks plus child embeddings. |
-| `retrieve/retrieve.py` | Decompose cases, hybrid-search child hits, and expand to parent articles. |
+| `retrieve/retrieve.py` | Decompose cases, hybrid-search child hits, rerank, and expand to parent articles. |
 | `.env.example` | Embedding, Neon, Ollama, and retrieval settings template. |
 | `docs/html-patterns.md` | HTML contract for parsing and chunking. |
 | `requirements.txt` | Python dependencies for parse, chunk, embed, and Postgres. |
@@ -112,6 +112,7 @@ Neon Postgres stores the corpus. `DATABASE_URL` lives in `.env`.
 - A multi-sentence case is split into fact sentences. The instruct model may add extra legal search phrases from those facts.
 - Each search string uses hybrid retrieval: dense pgvector search plus Postgres keyword search, fused with weighted Reciprocal Rank Fusion.
 - Case hits are merged issue by issue so more than one article can appear.
+- After hybrid search, `BAAI/bge-reranker-v2-m3-int8` rescores the candidate children. Simple questions are reranked against the original query. Case issues are reranked against that issue.
 - Search stays in the query language. Omitted children and very short fragments are skipped.
 - Answer generation uses local Ollama model `qwen2.5:1.5b-instruct` and must cite the article.
 - `OLLAMA_MODEL` must be an instruct model.

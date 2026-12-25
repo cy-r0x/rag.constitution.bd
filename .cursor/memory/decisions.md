@@ -64,9 +64,10 @@
 - Paraphrase simple questions by extracting extra search phrases. Keep a paraphrase only when it stays in the query language and overlaps the question.
 - Split a multi-sentence case into fact sentences. The instruct model may add extra legal search phrases from those facts. Retrieve each issue and merge so more than one article can surface.
 - Search only the query language. Skip omitted children and fragments shorter than 24 characters.
+- After hybrid retrieval, rerank candidates with the local multilingual model `BAAI/bge-reranker-v2-m3-int8`.
 - Answers must stay grounded in retrieved excerpts, cite the article, and avoid generic replies.
 - Use a local Ollama instruct model. Current model is `qwen2.5:1.5b-instruct`.
-- `OLLAMA_HOST`, `OLLAMA_MODEL`, `RETRIEVE_TOP_K`, and `PARAPHRASE_COUNT` live in `.env`.
+- `OLLAMA_HOST`, `OLLAMA_MODEL`, `RETRIEVE_TOP_K`, `PARAPHRASE_COUNT`, and `RERANKER_MODEL_NAME` live in `.env`.
 
 ## Verification
 
