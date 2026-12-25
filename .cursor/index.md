@@ -20,5 +20,11 @@ Related repo docs outside `.cursor/`:
 | `.env.example` | Embedding, Neon, Ollama, and retrieval settings template. |
 | `db/schema.sql` | Neon `chunks` table and pgvector index. |
 | `db/seed.py` | Load parent-child chunks and child embeddings into Neon. |
-| `retrieve/retrieve.py` | Decompose cases, hybrid-search child hits, rerank, and answer with the instruct model. |
+| `retrieve/retrieve.py` | CLI and retrieval orchestration. |
+| `retrieve/query.py` | Paraphrase questions and split cases into search phrases. |
+| `retrieve/search.py` | Hybrid search, named-article lookup, and omitted-record lookup. |
+| `retrieve/rerank.py` | Rerank hybrid hits. |
+| `retrieve/answer.py` | Cited answers, omitted-provision answers, and refusals. |
+| `retrieve/ollama.py` | Local Ollama instruct-model calls. |
+| `retrieve/common.py` | Shared retrieval settings, database access, and text helpers. |
 | `README.md` | Repo title only. |

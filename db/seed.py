@@ -115,17 +115,42 @@ def seed(conn: psycopg.Connection) -> dict[str, int]:
         cur.executemany(INSERT_SQL, child_rows)
         cur.execute(
             """
-            UPDATE chunks
+            UPDATE chunks AS child
             SET search_vector = CASE
-              WHEN language = 'en' THEN to_tsvector(
+              WHEN child.language = 'en' THEN to_tsvector(
                 'english',
-                concat_ws(' ', citation, article_title, term, text)
+                replace(
+                  concat_ws(
+                    ' ',
+                    child.citation,
+                    child.article_title,
+                    child.term,
+                    child.text,
+                    child.chapter_name,
+                    child.part_name,
+                    CASE WHEN child.is_omitted THEN parent.text ELSE NULL END
+                  ),
+                  'CARE TAKER',
+                  'CARE TAKER caretaker'
+                )
               )
               ELSE to_tsvector(
                 'simple',
-                concat_ws(' ', citation, article_title, term, text)
+                concat_ws(
+                  ' ',
+                  child.citation,
+                  child.article_title,
+                  child.term,
+                  child.text,
+                  child.chapter_name,
+                  child.part_name,
+                  CASE WHEN child.is_omitted THEN parent.text ELSE NULL END
+                )
               )
             END
+            FROM chunks AS parent
+            WHERE child.role = 'child'
+              AND parent.chunk_id = child.parent_id
             """
         )
     conn.commit()

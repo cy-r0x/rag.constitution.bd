@@ -43,7 +43,13 @@ English and Bengali are implemented through retrieval over Neon child embeddings
 | `embedder/embed.py` | Embed English and Bengali child chunks locally. |
 | `db/schema.sql` | Neon table for parent-child chunks and 384-d vectors. |
 | `db/seed.py` | Create the schema and load chunks plus child embeddings. |
-| `retrieve/retrieve.py` | Decompose cases, hybrid-search child hits, rerank, and expand to parent articles. |
+| `retrieve/retrieve.py` | CLI and retrieval orchestration. |
+| `retrieve/query.py` | Paraphrase simple questions and split cases into search phrases. |
+| `retrieve/search.py` | Hybrid dense and keyword search, named-article lookup, and omitted-record lookup. |
+| `retrieve/rerank.py` | Rerank hybrid hits with the local cross-encoder. |
+| `retrieve/answer.py` | Cited answers, omitted-provision answers, and refusals. |
+| `retrieve/ollama.py` | Call the local Ollama instruct model. |
+| `retrieve/common.py` | Shared settings, database access, and text helpers. |
 | `.env.example` | Embedding, Neon, Ollama, and retrieval settings template. |
 | `docs/html-patterns.md` | HTML contract for parsing and chunking. |
 | `requirements.txt` | Python dependencies for parse, chunk, embed, and Postgres. |
@@ -114,7 +120,7 @@ Neon Postgres stores the corpus. `DATABASE_URL` lives in `.env`.
 - Case hits are merged issue by issue so more than one article can appear.
 - After hybrid search, `BAAI/bge-reranker-v2-m3-int8` rescores the candidate children. Simple questions are reranked against the original query. Case issues are reranked against that issue.
 - Hits below the rerank cutoff are dropped. If nothing remains, the instruct model refuses the question.
-- Search stays in the query language. Omitted children and very short fragments are skipped.
+- Search stays in the query language. Very short live fragments are skipped. Omitted children stay searchable so questions about omitted articles, chapters, or parts can retrieve those records.
 - Answer generation uses local Ollama model `qwen2.5:1.5b-instruct` and must cite the article.
 - `OLLAMA_MODEL` must be an instruct model.
 

@@ -86,6 +86,7 @@ These must stay true unless the official source itself changes.
 - Simple questions keep the original query first in the search-phrase list.
 - Case retrieval searches the fact sentences, plus any legal search phrases the instruct model writes from those facts.
 - Search stays in the query language.
+- Omitted children remain searchable. A question about an omitted article, the caretaker-government chapter, or omitted provisions retrieves the omitted record.
 - Hybrid candidates are reranked unless `--no-rerank` is set.
 - A question with no reranked hit at or above `-8.0` returns no constitution excerpts. The instruct model then writes a refusal and does not answer the outside question.
 - `OLLAMA_MODEL` is an instruct model.

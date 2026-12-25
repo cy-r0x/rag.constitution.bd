@@ -63,7 +63,8 @@
 - Keyword search uses `english` for English and `simple` plus prefix matching for Bengali. Query tokens come from the case text itself.
 - Paraphrase simple questions by extracting extra search phrases. Keep a paraphrase only when it stays in the query language and overlaps the question.
 - Split a multi-sentence case into fact sentences. The instruct model may add extra legal search phrases from those facts. Retrieve each issue and merge so more than one article can surface.
-- Search only the query language. Skip omitted children and fragments shorter than 24 characters.
+- Search only the query language. Skip live fragments shorter than 24 characters. Keep omitted children searchable, including short omitted stubs.
+- If a query names an article, look that article up directly. If a query asks about omitted provisions, caretaker government, or a named omitted article, retrieve the omitted record and answer that the provision was omitted.
 - After hybrid retrieval, rerank candidates with the local multilingual model `BAAI/bge-reranker-v2-m3-int8`.
 - Drop reranked hits below `-8.0`. If no hit remains, the instruct model refuses the question instead of citing an unrelated article or answering outside the Constitution. The empty-hits prompt wraps the user question and tells the model to write only a refusal. Bengali refusals use a short wrapped example so the 1.5B model stays in Bengali.
 - When excerpts are retrieved, answers must stay grounded in those excerpts, cite the article, and avoid generic replies.
