@@ -58,6 +58,7 @@
 
 ## Retrieval and answering
 
+- Before answering, the instruct model classifies the message and decides whether retrieval is needed. Greetings and unrelated questions skip search.
 - Retrieve child chunks from Neon pgvector, then expand to the parent.
 - Keep dense search and add Postgres keyword search. Fuse the two lists with weighted Reciprocal Rank Fusion.
 - Keyword search uses `english` for English and `simple` plus prefix matching for Bengali. Query tokens come from the case text itself.

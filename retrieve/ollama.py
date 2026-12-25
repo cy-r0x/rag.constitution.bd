@@ -36,3 +36,33 @@ def ollama_chat(messages: list[dict[str, str]]) -> str:
     except urllib.error.URLError as exc:
         raise SystemExit(f"ollama request failed: {exc}") from exc
     return (body.get("message") or {}).get("content") or ""
+
+
+def ollama_chat_stream(messages: list[dict[str, str]]):
+    model_name = require_env("OLLAMA_MODEL")
+    require_instruct_model(model_name)
+    host = require_env("OLLAMA_HOST").rstrip("/")
+    payload = {
+        "model": model_name,
+        "stream": True,
+        "messages": messages,
+        "options": {"temperature": 0},
+    }
+    request = urllib.request.Request(
+        f"{host}/api/chat",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=120) as response:
+            for raw_line in response:
+                line = raw_line.decode("utf-8").strip()
+                if not line:
+                    continue
+                chunk = json.loads(line)
+                content = (chunk.get("message") or {}).get("content") or ""
+                if content:
+                    yield content
+    except urllib.error.URLError as exc:
+        raise SystemExit(f"ollama request failed: {exc}") from exc

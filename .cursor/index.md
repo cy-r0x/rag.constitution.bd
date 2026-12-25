@@ -21,7 +21,9 @@ Related repo docs outside `.cursor/`:
 | `db/schema.sql` | Neon `chunks` table and pgvector index. |
 | `db/seed.py` | Load parent-child chunks and child embeddings into Neon. |
 | `retrieve/retrieve.py` | CLI and retrieval orchestration. |
-| `retrieve/query.py` | Paraphrase questions and split cases into search phrases. |
+| `retrieve/query.py` | Classify messages, paraphrase questions, and split cases into search phrases. |
+| `app.py` | Flask chat client. |
+| `templates/index.html` | Chat page. |
 | `retrieve/search.py` | Hybrid search, named-article lookup, and omitted-record lookup. |
 | `retrieve/rerank.py` | Rerank hybrid hits. |
 | `retrieve/answer.py` | Cited answers, omitted-provision answers, and refusals. |

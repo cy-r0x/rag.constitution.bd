@@ -26,7 +26,8 @@ raw HTML
   -> db/seed.py
   -> Neon Postgres + pgvector
   -> retrieve/retrieve.py
-  -> optional answer with local Ollama instruct model
+  -> query classification, then optional retrieval and answer with local Ollama instruct model
+  -> Flask chat client in `app.py`
 ```
 
 English and Bengali are implemented through retrieval over Neon child embeddings.
@@ -44,10 +45,12 @@ English and Bengali are implemented through retrieval over Neon child embeddings
 | `db/schema.sql` | Neon table for parent-child chunks and 384-d vectors. |
 | `db/seed.py` | Create the schema and load chunks plus child embeddings. |
 | `retrieve/retrieve.py` | CLI and retrieval orchestration. |
-| `retrieve/query.py` | Paraphrase simple questions and split cases into search phrases. |
+| `retrieve/query.py` | Classify the message, paraphrase simple questions, and split cases into search phrases. |
 | `retrieve/search.py` | Hybrid dense and keyword search, named-article lookup, and omitted-record lookup. |
 | `retrieve/rerank.py` | Rerank hybrid hits with the local cross-encoder. |
-| `retrieve/answer.py` | Cited answers, omitted-provision answers, and refusals. |
+| `retrieve/answer.py` | Cited answers, omitted-provision answers, greetings, and refusals. |
+| `app.py` | Flask chat client with streamed answers. |
+| `templates/index.html` | Notion-like chat page. |
 | `retrieve/ollama.py` | Call the local Ollama instruct model. |
 | `retrieve/common.py` | Shared settings, database access, and text helpers. |
 | `.env.example` | Embedding, Neon, Ollama, and retrieval settings template. |

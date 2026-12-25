@@ -21,7 +21,12 @@ from retrieve.common import (  # noqa: E402
     query_language,
     require_env,
 )
-from retrieve.query import decompose_case, looks_like_case, paraphrase_query  # noqa: E402
+from retrieve.query import (  # noqa: E402
+    decompose_case,
+    looks_like_case,
+    paraphrase_query,
+    understand_query,
+)
 from retrieve.rerank import rerank_hits  # noqa: E402
 from retrieve.search import (  # noqa: E402
     embed_queries,
@@ -161,26 +166,47 @@ def main() -> None:
     parser.add_argument("--no-rerank", action="store_true", help="Keep hybrid ranking without the reranker")
     args = parser.parse_args()
 
+    intent = "constitution"
+    search_query = args.query
+    if args.answer:
+        understood = understand_query(args.query)
+        intent = str(understood["intent"])
+        if not understood["needs_retrieval"]:
+            answer = answer_with_ollama(args.query, [], intent)
+            if args.json:
+                print(
+                    json.dumps(
+                        {"intent": intent, "queries": [], "hits": [], "answer": answer},
+                        ensure_ascii=False,
+                        indent=2,
+                    )
+                )
+                return
+            print(answer)
+            return
+        search_query = str(understood["search_query"])
+
     queries, hits = retrieve(
-        args.query,
+        search_query,
         args.top_k,
         paraphrase=not args.no_paraphrase,
         decompose=not args.no_decompose,
         rerank=not args.no_rerank,
     )
     if args.json:
-        payload: dict[str, Any] = {"queries": queries, "hits": hits}
+        payload: dict[str, Any] = {"intent": intent, "queries": queries, "hits": hits}
         if not hits or args.answer:
-            payload["answer"] = answer_with_ollama(args.query, hits)
+            payload["answer"] = answer_with_ollama(args.query, hits, intent)
         print(json.dumps(payload, ensure_ascii=False, indent=2))
         return
     print_hits(queries, hits)
     if not hits or args.answer:
-        answer = answer_with_ollama(args.query, hits)
+        answer = answer_with_ollama(args.query, hits, intent)
         if hits and has_bengali(args.query) and not has_bengali(answer):
             answer = answer_with_ollama(
                 args.query + "\nAnswer in Bengali.",
                 hits,
+                intent,
             )
         if hits:
             answer = ensure_source(answer, hits, args.query)

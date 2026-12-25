@@ -6,6 +6,7 @@ import json
 import re
 
 from retrieve.common import (
+    ARTICLE_NO_RE,
     JSON_RE,
     META_SENTENCE_RE,
     STOPWORDS,
@@ -113,6 +114,83 @@ def decompose_case(query: str) -> list[str]:
         return [query]
     phrases = llm_case_phrases(query, max(len(sentences), 2))
     return unique_keep_order([*sentences, *phrases])
+
+
+def parse_understanding(raw: str) -> dict[str, str]:
+    match = JSON_RE.search(raw)
+    if not match:
+        return {}
+    try:
+        payload = json.loads(match.group(0))
+    except json.JSONDecodeError:
+        return {}
+    if not isinstance(payload, dict):
+        return {}
+    return {
+        "intent": str(payload.get("intent") or "").strip().lower(),
+        "search_query": str(payload.get("search_query") or "").strip(),
+    }
+
+
+def fallback_understanding(query: str) -> dict[str, str | bool]:
+    if ARTICLE_NO_RE.search(query) or len(TOKEN_RE.findall(query)) >= 4:
+        return {
+            "intent": "constitution",
+            "needs_retrieval": True,
+            "search_query": query,
+        }
+    return {
+        "intent": "other",
+        "needs_retrieval": False,
+        "search_query": "",
+    }
+
+
+def understand_query(query: str) -> dict[str, str | bool]:
+    raw = ollama_chat(
+        [
+            {
+                "role": "system",
+                "content": (
+                    "Classify a user message for a Constitution of Bangladesh assistant.\n"
+                    "Return JSON only with keys intent and search_query.\n"
+                    "intent must be greeting, constitution, or other.\n"
+                    "greeting: hello, hi, thanks, small talk.\n"
+                    "constitution: questions about the Constitution of Bangladesh, "
+                    "articles, rights, duties, offices, cases, or omitted provisions.\n"
+                    "other: anything else, including recipes, weather, sports, code, or general knowledge.\n"
+                    "search_query: a short Constitution search question when intent is constitution, otherwise empty.\n"
+                    "Do not answer the user."
+                ),
+            },
+            {
+                "role": "user",
+                "content": (
+                    "Examples:\n"
+                    'hi -> {"intent":"greeting","search_query":""}\n'
+                    'What is the capital of Bangladesh? -> {"intent":"constitution","search_query":"capital of Bangladesh"}\n'
+                    'How do I bake cookies? -> {"intent":"other","search_query":""}\n'
+                    'অনুচ্ছেদ ৫৮ক কী বলে? -> {"intent":"constitution","search_query":"অনুচ্ছেদ ৫৮ক"}\n\n'
+                    f"Message: {query}\n"
+                    "JSON:"
+                ),
+            },
+        ]
+    )
+    parsed = parse_understanding(raw)
+    intent = parsed.get("intent") or ""
+    if intent not in {"greeting", "constitution", "other"}:
+        return fallback_understanding(query)
+    search_query = parsed.get("search_query") or query
+    if intent != "constitution":
+        return {"intent": intent, "needs_retrieval": False, "search_query": ""}
+    if has_bengali(search_query) != has_bengali(query):
+        search_query = query
+    return {
+        "intent": "constitution",
+        "needs_retrieval": True,
+        "search_query": search_query,
+    }
 
 
 def paraphrase_query(query: str, count: int) -> list[str]:

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Constitution of Bangladesh</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .thinking-dot { animation: thinking-bounce 1.2s infinite ease-in-out; }
+    .thinking-dot:nth-child(2) { animation-delay: 0.15s; }
+    .thinking-dot:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes thinking-bounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.35; }
+      40% { transform: translateY(-3px); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="bg-white text-[#37352f] min-h-screen">
+  <div class="flex min-h-screen">
+    <aside class="hidden w-60 shrink-0 border-r border-[#e9e9e7] bg-[#f7f6f3] px-3 py-4 md:block">
+      <div class="mb-4 flex items-center gap-2 px-2">
+        <span class="flex h-6 w-6 items-center justify-center rounded bg-white text-[#37352f] shadow-sm">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+        </span>
+        <span class="truncate text-sm font-medium">Constitution RAG</span>
+      </div>
+      <div class="space-y-1 text-sm text-[#787774]">
+        <div class="flex items-center gap-2 rounded-md bg-[#efefed] px-2 py-1.5 text-[#37352f]">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" stroke-linecap="round"/>
+          </svg>
+          Chat
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex min-h-screen flex-1 flex-col">
+      <header class="border-b border-[#e9e9e7] px-6 py-4">
+        <div class="mx-auto flex max-w-3xl items-center gap-3">
+          <span class="flex h-9 w-9 items-center justify-center rounded-md bg-[#f1f1ef] text-[#37352f]">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 3v18M5 8h14M7 8l-3 7h6L7 8zm10 0l-3 7h6l-3-7z" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <div>
+            <h1 class="text-xl font-semibold tracking-tight">Constitution of Bangladesh</h1>
+            <p class="text-sm text-[#9b9a97]">Ask in English or Bengali. Answers stream from the retrieved articles.</p>
+          </div>
+        </div>
+      </header>
+
+      <main id="messages" class="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-5 overflow-y-auto px-6 py-6">
+        <div class="flex gap-3 text-[#787774]">
+          <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#f1f1ef]">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/>
+            </svg>
+          </span>
+          <p class="pt-1 text-[15px] leading-6">Ask about an article, a right, a case, or an omitted provision.</p>
+        </div>
+      </main>
+
+      <form id="chat-form" class="sticky bottom-0 border-t border-[#e9e9e7] bg-white px-6 py-4">
+        <div class="mx-auto flex max-w-3xl items-center gap-2 rounded-lg border border-[#e3e2e0] bg-white px-3 py-2 shadow-[0_1px_2px_rgba(15,15,15,0.04)] focus-within:border-[#cfcfcb]">
+          <svg class="h-4 w-4 shrink-0 text-[#9b9a97]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3-3" stroke-linecap="round"/>
+          </svg>
+          <input
+            id="query"
+            name="query"
+            type="text"
+            autocomplete="off"
+            placeholder="What is the capital of Bangladesh?"
+            class="flex-1 bg-transparent py-1.5 text-[15px] outline-none placeholder:text-[#b4b4b0]"
+          />
+          <button
+            id="send"
+            type="submit"
+            class="flex h-8 w-8 items-center justify-center rounded-md bg-[#37352f] text-white hover:bg-[#2f2d28] disabled:cursor-not-allowed disabled:bg-[#d3d1cb]"
+            aria-label="Send"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const messages = document.getElementById("messages");
+    const form = document.getElementById("chat-form");
+    const input = document.getElementById("query");
+    const send = document.getElementById("send");
+
+    const userIcon = `
+      <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#e8f0fe] text-[#2383e2]">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="8" r="3.2"/>
+          <path d="M5 19c1.4-3 4-4.5 7-4.5S17.6 16 19 19" stroke-linecap="round"/>
+        </svg>
+      </span>`;
+    const assistantIcon = `
+      <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#f1f1ef] text-[#37352f]">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/>
+        </svg>
+      </span>`;
+
+    function addMessage(role) {
+      const row = document.createElement("div");
+      row.className = "flex gap-3";
+      row.innerHTML = role === "user" ? userIcon : assistantIcon;
+      const body = document.createElement("div");
+      body.className = "min-w-0 flex-1 pt-0.5 text-[15px] leading-6";
+      row.appendChild(body);
+      messages.appendChild(row);
+      messages.scrollTop = messages.scrollHeight;
+      return body;
+    }
+
+    function showThinking(body, label) {
+      body.innerHTML = `
+        <div class="flex items-center gap-2 text-[#787774]">
+          <span>${label}</span>
+          <span class="flex items-center gap-1">
+            <span class="thinking-dot h-1.5 w-1.5 rounded-full bg-[#9b9a97]"></span>
+            <span class="thinking-dot h-1.5 w-1.5 rounded-full bg-[#9b9a97]"></span>
+            <span class="thinking-dot h-1.5 w-1.5 rounded-full bg-[#9b9a97]"></span>
+          </span>
+        </div>`;
+    }
+
+    function parseSseChunk(buffer, onEvent) {
+      const parts = buffer.split("\n\n");
+      const rest = parts.pop();
+      for (const part of parts) {
+        let event = "message";
+        const dataLines = [];
+        for (const line of part.split("\n")) {
+          if (line.startsWith("event:")) event = line.slice(6).trim();
+          if (line.startsWith("data:")) dataLines.push(line.slice(5).trim());
+        }
+        if (dataLines.length) onEvent(event, JSON.parse(dataLines.join("\n")));
+      }
+      return rest;
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const query = input.value.trim();
+      if (!query) return;
+
+      const userBody = addMessage("user");
+      userBody.classList.add("whitespace-pre-wrap");
+      userBody.textContent = query;
+      input.value = "";
+      send.disabled = true;
+      const reply = addMessage("assistant");
+      showThinking(reply, "Thinking");
+
+      try {
+        const response = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ query }),
+        });
+        if (!response.ok || !response.body) {
+          reply.classList.add("whitespace-pre-wrap");
+          reply.textContent = "The chat request failed.";
+          return;
+        }
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+        let answer = "";
+
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          buffer = parseSseChunk(buffer, (name, data) => {
+            if (name === "status") showThinking(reply, data.replace(/\.\.\.$/, ""));
+            if (name === "token") {
+              answer += data;
+              reply.classList.add("whitespace-pre-wrap");
+              reply.textContent = answer;
+            }
+            if (name === "done") {
+              reply.classList.add("whitespace-pre-wrap");
+              reply.textContent = data;
+            }
+            if (name === "error") {
+              reply.classList.add("whitespace-pre-wrap");
+              reply.textContent = data;
+            }
+            messages.scrollTop = messages.scrollHeight;
+          });
+        }
+      } catch (error) {
+        reply.classList.add("whitespace-pre-wrap");
+        reply.textContent = "The chat request failed.";
+      } finally {
+        send.disabled = false;
+        input.focus();
+      }
+    });
+  </script>
+</body>
+</html>
